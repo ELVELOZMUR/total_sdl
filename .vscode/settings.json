@@ -1,0 +1,6 @@
+{
+    "cmake.sourceDirectory": "D:/workspace/total_sdl/sdl_src/src/",
+    "haxe.configurations": [
+        ["extraParams.hxml"]
+    ]
+}

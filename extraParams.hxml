@@ -1,0 +1,3 @@
+--class-path sdl
+--library hxcpp
+--macro macro.Init.fixStart()

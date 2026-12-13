@@ -1,0 +1,13 @@
+{
+    "name": "total_sdl",
+    "contributors": ["ELVELOZMUR"],
+    "version": "1.0.0-alpha",
+    "license": "MIT",
+    "releasenote": "Initial Release",
+    "classPath": "sdl/",
+    "tags": ["cross", "sdl", "cpp"],
+    "description": "This library focuses on porting SDL3 to various haxe targets.",
+    "dependencies": {
+        "haxelib": ""
+    }
+}

@@ -1,0 +1,1385 @@
+<xml>
+    <echo value="=============================" />
+    <echo value="Starting to compile Total_SDL" />
+    <echo value="=============================" />
+
+    <compiler id="cpp" replace="false">
+        <!-- Setting the compiler flags for stripping or setting the subsystems-->
+        <flag value="-DSDL_DISABLE_CAMERA=1" unless="SDL_CAMERA" tag="camera" />
+        <flag value="-DSDL_DISABLE_CAMERA=0" if="SDL_CAMERA" tag="camera" />
+
+        <flag value="-DSDL_DISABLE_AUDIO=1" unless="SDL_AUDIO" tag="audio" />
+        <flag value="-DSDL_DISABLE_AUDIO=0" if="SDL_AUDIO" tag="audio" />
+
+        <flag value="-DSDL_DISABLE_POWER=1" unless="SDL_POWER" tag="power" />
+        <flag value="-DSDL_DISABLE_POWER=0" if="SDL_POWER" tag="power" />
+
+        <flag value="-DSDL_DISABLE_JOYSTICK=1" unless="SDL_JOYSTICK" tag="joystick" />
+        <flag value="-DSDL_DISABLE_JOYSTICK=0" if="SDL_JOYSTICK" tag="joystick" />
+
+        <flag value="-DSDL_DISABLE_LOCALE=1" unless="SDL_LOCALE" tag="locale" />
+        <flag value="-DSDL_DISABLE_LOCALE=0" if="SDL_LOCALE" tag="locale" />
+
+        <flag value="-DSDL_DISABLE_SENSOR=1" unless="SDL_SENSOR" tag="sensor" />
+        <flag value="-DSDL_DISABLE_SENSOR=0" if="SDL_SENSOR" tag="sensor" />
+
+        <flag value="-DSDL_DISABLE_HAPTIC=1" unless="SDL_HAPTIC" tag="haptic" />
+        <flag value="-DSDL_DISABLE_HAPTIC=0" if="SDL_HAPTIC" tag="haptic" />
+
+        <flag value="-DSDL_DISABLE_HIDAPI=1" unless="SDL_HIDAPI" tag="hidapi" />
+        <flag value="-DSDL_DISABLE_HIDAPI=0" if="SDL_HIDAPI" tag="hidapi" />
+
+        <flag value="-DSDL_DISABLE_DIALOG=1" unless="SDL_DIALOG" tag="dialog" />
+        <flag value="-DSDL_DISABLE_DIALOG=0" if="SDL_DIALOG" tag="dialog" />
+
+        <flag value="-DSDL_DISABLE_TRAY=1" unless="SDL_TRAY" tag="tray" />
+        <flag value="-DSDL_DISABLE_TRAY=0" if="SDL_TRAY" tag="tray" />
+
+        <flag value="-DSDL_DISABLE_VIDEO=1" unless="SDL_VIDEO" tag="video" />
+        <flag value="-DSDL_DISABLE_VIDEO=0" if="SDL_VIDEO" tag="video" />
+
+        <flag value="-DSDL_DISABLE_RENDER=1" unless="SDL_RENDER" tag="render" />
+        <flag value="-DSDL_DISABLE_RENDER=0" if="SDL_RENDER" tag="render" />
+
+        <flag value="-DSDL_DISABLE_GPU=1" unless="SDL_GPU" tag="gpu" />
+        <flag value="-DSDL_DISABLE_GPU=0" if="SDL_GPU" tag="gpu" />
+
+        <flag value="-I${this_dir}/sdl/include/" />
+        <flag value="-I${this_dir}/sdl/sdl_src/" />
+    </compiler>
+
+    <!-- Source files-->
+    <files dir="${this_dir}/sdl/sdl_src" id="src" tag="c">
+        <compilerflag value="/TC"/>
+
+        <file name="atomic/SDL_atomic.c" />
+        <file name="atomic/SDL_spinlock.c" />
+        <file name="core/SDL_core_unsupported.c" />
+        <file name="core/SDL_core_unsupported.h" />
+        <file name="dynapi/SDL_dynapi.c" />
+        <file name="dynapi/SDL_dynapi.h" />
+        <file name="dynapi/SDL_dynapi_overrides.h" />
+        <file name="dynapi/SDL_dynapi_procs.h" />
+        <file name="dynapi/SDL_dynapi_unsupported.h" />
+        <file name="events/blank_cursor.h" />
+        <file name="events/default_cursor.h" />
+        <file name="events/imKStoUCS.c" />
+        <file name="events/imKStoUCS.h" />
+        <file name="events/scancodes_darwin.h" />
+        <file name="events/scancodes_linux.h" />
+        <file name="events/scancodes_windows.h" />
+        <file name="events/scancodes_xfree86.h" />
+        <file name="events/SDL_categories.c" />
+        <file name="events/SDL_categories_c.h" />
+        <file name="events/SDL_clipboardevents.c" />
+        <file name="events/SDL_clipboardevents_c.h" />
+        <file name="events/SDL_displayevents.c" />
+        <file name="events/SDL_displayevents_c.h" />
+        <file name="events/SDL_dropevents.c" />
+        <file name="events/SDL_dropevents_c.h" />
+        <file name="events/SDL_events.c" />
+        <file name="events/SDL_events_c.h" />
+        <file name="events/SDL_eventwatch.c" />
+        <file name="events/SDL_eventwatch_c.h" />
+        <file name="events/SDL_keyboard.c" />
+        <file name="events/SDL_keyboard_c.h" />
+        <file name="events/SDL_keymap.c" />
+        <file name="events/SDL_keymap_c.h" />
+        <file name="events/SDL_keysym_to_keycode.c" />
+        <file name="events/SDL_keysym_to_keycode_c.h" />
+        <file name="events/SDL_keysym_to_scancode.c" />
+        <file name="events/SDL_keysym_to_scancode_c.h" />
+        <file name="events/SDL_mouse.c" />
+        <file name="events/SDL_mouse_c.h" />
+        <file name="events/SDL_pen.c" />
+        <file name="events/SDL_pen_c.h" />
+        <file name="events/SDL_quit.c" />
+        <file name="events/SDL_scancode_tables.c" />
+        <file name="events/SDL_scancode_tables_c.h" />
+        <file name="events/SDL_touch.c" />
+        <file name="events/SDL_touch_c.h" />
+        <file name="events/SDL_windowevents.c" />
+        <file name="events/SDL_windowevents_c.h" />
+        <file name="filesystem/dummy/SDL_sysfilesystem.c" />
+        <file name="filesystem/dummy/SDL_sysfsops.c" />
+        <file name="filesystem/SDL_filesystem.c" />
+        <file name="filesystem/SDL_filesystem_c.h" />
+        <file name="filesystem/SDL_sysfilesystem.h" />
+        <file name="io/generic/SDL_asyncio_generic.c" />
+        <file name="io/io_uring/SDL_asyncio_liburing.c" />
+        <file name="io/SDL_asyncio.c" />
+        <file name="io/SDL_asyncio_c.h" />
+        <file name="io/SDL_iostream.c" />
+        <file name="io/SDL_iostream_c.h" />
+        <file name="io/SDL_sysasyncio.h" />
+        <file name="libm/e_atan2.c" />
+        <file name="libm/e_exp.c" />
+        <file name="libm/e_fmod.c" />
+        <file name="libm/e_log.c" />
+        <file name="libm/e_log10.c" />
+        <file name="libm/e_pow.c" />
+        <file name="libm/e_rem_pio2.c" />
+        <file name="libm/e_sqrt.c" />
+        <file name="libm/k_cos.c" />
+        <file name="libm/k_rem_pio2.c" />
+        <file name="libm/k_sin.c" />
+        <file name="libm/k_tan.c" />
+        <file name="libm/math_libm.h" />
+        <file name="libm/math_private.h" />
+        <file name="libm/s_atan.c" />
+        <file name="libm/s_copysign.c" />
+        <file name="libm/s_cos.c" />
+        <file name="libm/s_fabs.c" />
+        <file name="libm/s_floor.c" />
+        <file name="libm/s_isinf.c" />
+        <file name="libm/s_isinff.c" />
+        <file name="libm/s_isnan.c" />
+        <file name="libm/s_isnanf.c" />
+        <file name="libm/s_modf.c" />
+        <file name="libm/s_scalbn.c" />
+        <file name="libm/s_sin.c" />
+        <file name="libm/s_tan.c" />
+        <file name="loadso/dlopen/SDL_sysloadso.c" />
+        <file name="loadso/dummy/SDL_sysloadso.c" />
+        <file name="main/generic/SDL_sysmain_callbacks.c" />
+        <file name="main/SDL_main_callbacks.c" />
+        <file name="main/SDL_main_callbacks.h" />
+        <file name="main/SDL_runapp.c" />
+        <file name="misc/dummy/SDL_sysurl.c" />
+        <file name="misc/SDL_libusb.c" />
+        <file name="misc/SDL_libusb.h" />
+        <file name="misc/SDL_sysurl.h" />
+        <file name="misc/SDL_url.c" />
+        <file name="process/dummy/SDL_dummyprocess.c" />
+        <file name="process/SDL_process.c" />
+        <file name="process/SDL_sysprocess.h" />
+        <file name="SDL.c" />
+        <file name="SDL_assert.c" />
+        <file name="SDL_assert_c.h" />
+        <file name="SDL_error.c" />
+        <file name="SDL_error_c.h" />
+        <file name="SDL_guid.c" />
+        <file name="SDL_hashtable.c" />
+        <file name="SDL_hashtable.h" />
+        <file name="SDL_hints.c" />
+        <file name="SDL_hints_c.h" />
+        <file name="SDL_internal.h" />
+        <file name="SDL_list.c" />
+        <file name="SDL_list.h" />
+        <file name="SDL_log.c" />
+        <file name="SDL_log_c.h" />
+        <file name="SDL_properties.c" />
+        <file name="SDL_properties_c.h" />
+        <file name="SDL_utils.c" />
+        <file name="SDL_utils_c.h" />
+        <file name="stdlib/SDL_casefolding.h" />
+        <file name="stdlib/SDL_crc16.c" />
+        <file name="stdlib/SDL_crc32.c" />
+        <file name="stdlib/SDL_getenv.c" />
+        <file name="stdlib/SDL_getenv_c.h" />
+        <file name="stdlib/SDL_iconv.c" />
+        <file name="stdlib/SDL_malloc.c" />
+        <file name="stdlib/SDL_memcpy.c" />
+        <file name="stdlib/SDL_memmove.c" />
+        <file name="stdlib/SDL_memset.c" />
+        <file name="stdlib/SDL_mslibc.c" />
+        <file name="stdlib/SDL_murmur3.c" />
+        <file name="stdlib/SDL_qsort.c" />
+        <file name="stdlib/SDL_random.c" />
+        <file name="stdlib/SDL_stdlib.c" />
+        <file name="stdlib/SDL_string.c" />
+        <file name="stdlib/SDL_strtokr.c" />
+        <file name="stdlib/SDL_sysstdlib.h" />
+        <file name="stdlib/SDL_vacopy.h" />
+        <file name="storage/generic/SDL_genericstorage.c" />
+        <file name="storage/SDL_storage.c" />
+        <file name="storage/SDL_sysstorage.h" />
+        <file name="storage/steam/SDL_steamstorage.c" />
+        <file name="storage/steam/SDL_steamstorage_proc.h" />
+        <file name="test/SDL_test_assert.c" />
+        <file name="test/SDL_test_common.c" />
+        <file name="test/SDL_test_compare.c" />
+        <file name="test/SDL_test_crc32.c" />
+        <file name="test/SDL_test_font.c" />
+        <file name="test/SDL_test_fuzzer.c" />
+        <file name="test/SDL_test_harness.c" />
+        <file name="test/SDL_test_internal.h" />
+        <file name="test/SDL_test_log.c" />
+        <file name="test/SDL_test_md5.c" />
+        <file name="test/SDL_test_memory.c" />
+        <file name="thread/generic/SDL_syscond.c" />
+        <file name="thread/generic/SDL_syscond_c.h" />
+        <file name="thread/generic/SDL_sysmutex.c" />
+        <file name="thread/generic/SDL_sysmutex_c.h" />
+        <file name="thread/generic/SDL_sysrwlock.c" />
+        <file name="thread/generic/SDL_sysrwlock_c.h" />
+        <file name="thread/generic/SDL_syssem.c" />
+        <file name="thread/generic/SDL_systhread.c" />
+        <file name="thread/generic/SDL_systhread_c.h" />
+        <file name="thread/generic/SDL_systls.c" />
+        <file name="thread/pthread/SDL_syscond.c" />
+        <file name="thread/pthread/SDL_sysmutex.c" />
+        <file name="thread/pthread/SDL_sysmutex_c.h" />
+        <file name="thread/pthread/SDL_sysrwlock.c" />
+        <file name="thread/pthread/SDL_syssem.c" />
+        <file name="thread/pthread/SDL_systhread.c" />
+        <file name="thread/pthread/SDL_systhread_c.h" />
+        <file name="thread/pthread/SDL_systls.c" />
+        <file name="thread/SDL_systhread.h" />
+        <file name="thread/SDL_thread.c" />
+        <file name="thread/SDL_thread_c.h" />
+        <file name="time/SDL_time.c" />
+        <file name="time/SDL_time_c.h" />
+        <file name="timer/SDL_timer.c" />
+        <file name="timer/SDL_timer_c.h" />
+        <file name="tray/dummy/SDL_tray.c" />
+        <file name="tray/SDL_tray_utils.c" />
+        <file name="tray/SDL_tray_utils.h" />
+        <section if="windows">
+            <file name="core/windows/pch.c" />
+            <file name="core/windows/SDL_directx.h" />
+            <file name="core/windows/SDL_gameinput.h" />
+            <file name="core/windows/SDL_hid.c" />
+            <file name="core/windows/SDL_hid.h" />
+            <file name="core/windows/SDL_immdevice.c" />
+            <file name="core/windows/SDL_immdevice.h" />
+            <file name="core/windows/SDL_windows.c" />
+            <file name="core/windows/SDL_windows.h" />
+            <file name="core/windows/SDL_xinput.c" />
+            <file name="core/windows/SDL_xinput.h" />
+            <file name="filesystem/windows/SDL_sysfilesystem.c" />
+            <file name="filesystem/windows/SDL_sysfsops.c" />
+            <file name="io/windows/SDL_asyncio_windows_ioring.c" />
+            <file name="loadso/windows/SDL_sysloadso.c" />
+            <file name="main/windows/SDL_sysmain_runapp.c" />
+            <file name="misc/windows/SDL_sysurl.c" />
+            <file name="process/windows/SDL_windowsprocess.c" />
+            <file name="thread/windows/SDL_syscond_cv.c" />
+            <file name="thread/windows/SDL_sysmutex.c" />
+            <file name="thread/windows/SDL_sysmutex_c.h" />
+            <file name="thread/windows/SDL_sysrwlock_srw.c" />
+            <file name="thread/windows/SDL_syssem.c" />
+            <file name="thread/windows/SDL_systhread.c" />
+            <file name="thread/windows/SDL_systhread_c.h" />
+            <file name="thread/windows/SDL_systls.c" />
+            <file name="time/windows/SDL_systime.c" />
+            <file name="timer/windows/SDL_systimer.c" />
+            <file name="tray/windows/SDL_tray.c" />
+        </section>
+        <section if="vita">
+            <file name="filesystem/vita/SDL_sysfilesystem.c" />
+            <file name="misc/vita/SDL_sysurl.c" />
+            <file name="thread/vita/SDL_sysmutex.c" />
+            <file name="thread/vita/SDL_sysmutex_c.h" />
+            <file name="thread/vita/SDL_syssem.c" />
+            <file name="thread/vita/SDL_systhread.c" />
+            <file name="thread/vita/SDL_systhread_c.h" />
+            <file name="time/vita/SDL_systime.c" />
+            <file name="timer/vita/SDL_systimer.c" />
+        </section>
+        <section if="SDL_VIDEO">
+            <file name="video/dummy/SDL_nullevents.c" />
+            <file name="video/dummy/SDL_nullevents_c.h" />
+            <file name="video/dummy/SDL_nullframebuffer.c" />
+            <file name="video/dummy/SDL_nullframebuffer_c.h" />
+            <file name="video/dummy/SDL_nullvideo.c" />
+            <file name="video/dummy/SDL_nullvideo.h" />
+            <file name="video/khronos/EGL/egl.h" />
+            <file name="video/khronos/EGL/eglext.h" />
+            <file name="video/khronos/EGL/eglplatform.h" />
+            <file name="video/khronos/GLES2/gl2.h" />
+            <file name="video/khronos/GLES2/gl2ext.h" />
+            <file name="video/khronos/GLES2/gl2platform.h" />
+            <file name="video/khronos/GLES3/gl3.h" />
+            <file name="video/khronos/GLES3/gl31.h" />
+            <file name="video/khronos/GLES3/gl32.h" />
+            <file name="video/khronos/GLES3/gl3platform.h" />
+            <file name="video/khronos/KHR/khrplatform.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codecs_common.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codec_av1std.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codec_av1std_decode.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codec_h264std.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codec_h264std_decode.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codec_h264std_encode.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codec_h265std.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codec_h265std_decode.h" />
+            <file name="video/khronos/vk_video/vulkan_video_codec_h265std_encode.h" />
+            <file name="video/miniz.h" />
+            <file name="video/offscreen/SDL_offscreenevents.c" />
+            <file name="video/offscreen/SDL_offscreenevents_c.h" />
+            <file name="video/offscreen/SDL_offscreenframebuffer.c" />
+            <file name="video/offscreen/SDL_offscreenframebuffer_c.h" />
+            <file name="video/offscreen/SDL_offscreenopengles.c" />
+            <file name="video/offscreen/SDL_offscreenopengles.h" />
+            <file name="video/offscreen/SDL_offscreenvideo.c" />
+            <file name="video/offscreen/SDL_offscreenvideo.h" />
+            <file name="video/offscreen/SDL_offscreenvulkan.c" />
+            <file name="video/offscreen/SDL_offscreenvulkan.h" />
+            <file name="video/offscreen/SDL_offscreenwindow.c" />
+            <file name="video/offscreen/SDL_offscreenwindow.h" />
+            <file name="video/SDL_blit.c" />
+            <file name="video/SDL_blit.h" />
+            <file name="video/SDL_blit_0.c" />
+            <file name="video/SDL_blit_1.c" />
+            <file name="video/SDL_blit_A.c" />
+            <file name="video/SDL_blit_auto.c" />
+            <file name="video/SDL_blit_auto.h" />
+            <file name="video/SDL_blit_copy.c" />
+            <file name="video/SDL_blit_copy.h" />
+            <file name="video/SDL_blit_N.c" />
+            <file name="video/SDL_blit_slow.c" />
+            <file name="video/SDL_blit_slow.h" />
+            <file name="video/SDL_bmp.c" />
+            <file name="video/SDL_clipboard.c" />
+            <file name="video/SDL_clipboard_c.h" />
+            <file name="video/SDL_egl.c" />
+            <file name="video/SDL_egl_c.h" />
+            <file name="video/SDL_fillrect.c" />
+            <file name="video/SDL_pixels.c" />
+            <file name="video/SDL_pixels_c.h" />
+            <file name="video/SDL_rect.c" />
+            <file name="video/SDL_rect_c.h" />
+            <file name="video/SDL_rect_impl.h" />
+            <file name="video/SDL_RLEaccel.c" />
+            <file name="video/SDL_RLEaccel_c.h" />
+            <file name="video/SDL_rotate.c" />
+            <file name="video/SDL_rotate.h" />
+            <file name="video/SDL_stb.c" />
+            <file name="video/SDL_stb_c.h" />
+            <file name="video/SDL_stretch.c" />
+            <file name="video/SDL_surface.c" />
+            <file name="video/SDL_surface_c.h" />
+            <file name="video/SDL_sysvideo.h" />
+            <file name="video/SDL_video.c" />
+            <file name="video/SDL_video_c.h" />
+            <file name="video/SDL_video_unsupported.c" />
+            <file name="video/SDL_video_unsupported.h" />
+            <file name="video/SDL_vulkan_internal.h" />
+            <file name="video/SDL_vulkan_utils.c" />
+            <file name="video/SDL_yuv.c" />
+            <file name="video/SDL_yuv_c.h" />
+            <file name="video/stb_image.h" />
+            <file name="video/uikit/SDL_uikitappdelegate.h" />
+            <file name="video/uikit/SDL_uikitclipboard.h" />
+            <file name="video/uikit/SDL_uikitevents.h" />
+            <file name="video/uikit/SDL_uikitmessagebox.h" />
+            <file name="video/uikit/SDL_uikitmetalview.h" />
+            <file name="video/uikit/SDL_uikitmodes.h" />
+            <file name="video/uikit/SDL_uikitopengles.h" />
+            <file name="video/uikit/SDL_uikitopenglview.h" />
+            <file name="video/uikit/SDL_uikitpen.h" />
+            <file name="video/uikit/SDL_uikitvideo.h" />
+            <file name="video/uikit/SDL_uikitview.h" />
+            <file name="video/uikit/SDL_uikitviewcontroller.h" />
+            <file name="video/uikit/SDL_uikitvulkan.h" />
+            <file name="video/uikit/SDL_uikitwindow.h" />
+            <file name="video/yuv2rgb/yuv_rgb.h" />
+            <file name="video/yuv2rgb/yuv_rgb_common.h" />
+            <file name="video/yuv2rgb/yuv_rgb_internal.h" />
+            <file name="video/yuv2rgb/yuv_rgb_lsx.c" />
+            <file name="video/yuv2rgb/yuv_rgb_lsx.h" />
+            <file name="video/yuv2rgb/yuv_rgb_lsx_func.h" />
+            <file name="video/yuv2rgb/yuv_rgb_sse.c" />
+            <file name="video/yuv2rgb/yuv_rgb_sse.h" />
+            <file name="video/yuv2rgb/yuv_rgb_sse_func.h" />
+            <file name="video/yuv2rgb/yuv_rgb_std.c" />
+            <file name="video/yuv2rgb/yuv_rgb_std.h" />
+            <file name="video/yuv2rgb/yuv_rgb_std_func.h" />
+            <section if="x11">
+                <file name="video/x11/edid-parse.c" />
+                <file name="video/x11/edid.h" />
+                <file name="video/x11/SDL_x11clipboard.c" />
+                <file name="video/x11/SDL_x11clipboard.h" />
+                <file name="video/x11/SDL_x11dyn.c" />
+                <file name="video/x11/SDL_x11dyn.h" />
+                <file name="video/x11/SDL_x11events.c" />
+                <file name="video/x11/SDL_x11events.h" />
+                <file name="video/x11/SDL_x11framebuffer.c" />
+                <file name="video/x11/SDL_x11framebuffer.h" />
+                <file name="video/x11/SDL_x11keyboard.c" />
+                <file name="video/x11/SDL_x11keyboard.h" />
+                <file name="video/x11/SDL_x11messagebox.c" />
+                <file name="video/x11/SDL_x11messagebox.h" />
+                <file name="video/x11/SDL_x11modes.c" />
+                <file name="video/x11/SDL_x11modes.h" />
+                <file name="video/x11/SDL_x11mouse.c" />
+                <file name="video/x11/SDL_x11mouse.h" />
+                <file name="video/x11/SDL_x11opengl.c" />
+                <file name="video/x11/SDL_x11opengl.h" />
+                <file name="video/x11/SDL_x11opengles.c" />
+                <file name="video/x11/SDL_x11opengles.h" />
+                <file name="video/x11/SDL_x11pen.c" />
+                <file name="video/x11/SDL_x11pen.h" />
+                <file name="video/x11/SDL_x11settings.c" />
+                <file name="video/x11/SDL_x11settings.h" />
+                <file name="video/x11/SDL_x11shape.c" />
+                <file name="video/x11/SDL_x11shape.h" />
+                <file name="video/x11/SDL_x11sym.h" />
+                <file name="video/x11/SDL_x11toolkit.c" />
+                <file name="video/x11/SDL_x11toolkit.h" />
+                <file name="video/x11/SDL_x11touch.c" />
+                <file name="video/x11/SDL_x11touch.h" />
+                <file name="video/x11/SDL_x11video.c" />
+                <file name="video/x11/SDL_x11video.h" />
+                <file name="video/x11/SDL_x11vulkan.c" />
+                <file name="video/x11/SDL_x11vulkan.h" />
+                <file name="video/x11/SDL_x11window.c" />
+                <file name="video/x11/SDL_x11window.h" />
+                <file name="video/x11/SDL_x11xfixes.c" />
+                <file name="video/x11/SDL_x11xfixes.h" />
+                <file name="video/x11/SDL_x11xinput2.c" />
+                <file name="video/x11/SDL_x11xinput2.h" />
+                <file name="video/x11/SDL_x11xsync.c" />
+                <file name="video/x11/SDL_x11xsync.h" />
+                <file name="video/x11/SDL_x11xtest.c" />
+                <file name="video/x11/SDL_x11xtest.h" />
+                <file name="video/x11/xsettings-client.c" />
+                <file name="video/x11/xsettings-client.h" />
+            </section>
+            <section if="windows">
+                <file name="video/windows/SDL_msctf.h" />
+                <file name="video/windows/SDL_windowsclipboard.c" />
+                <file name="video/windows/SDL_windowsclipboard.h" />
+                <file name="video/windows/SDL_windowsevents.c" />
+                <file name="video/windows/SDL_windowsevents.h" />
+                <file name="video/windows/SDL_windowsframebuffer.c" />
+                <file name="video/windows/SDL_windowsframebuffer.h" />
+                <file name="video/windows/SDL_windowsgameinput.h" />
+                <file name="video/windows/SDL_windowskeyboard.c" />
+                <file name="video/windows/SDL_windowskeyboard.h" />
+                <file name="video/windows/SDL_windowsmessagebox.c" />
+                <file name="video/windows/SDL_windowsmessagebox.h" />
+                <file name="video/windows/SDL_windowsmodes.c" />
+                <file name="video/windows/SDL_windowsmodes.h" />
+                <file name="video/windows/SDL_windowsmouse.c" />
+                <file name="video/windows/SDL_windowsmouse.h" />
+                <file name="video/windows/SDL_windowsopengl.c" />
+                <file name="video/windows/SDL_windowsopengl.h" />
+                <file name="video/windows/SDL_windowsopengles.c" />
+                <file name="video/windows/SDL_windowsopengles.h" />
+                <file name="video/windows/SDL_windowsrawinput.c" />
+                <file name="video/windows/SDL_windowsrawinput.h" />
+                <file name="video/windows/SDL_windowsshape.c" />
+                <file name="video/windows/SDL_windowsshape.h" />
+                <file name="video/windows/SDL_windowsvideo.c" />
+                <file name="video/windows/SDL_windowsvideo.h" />
+                <file name="video/windows/SDL_windowsvulkan.c" />
+                <file name="video/windows/SDL_windowsvulkan.h" />
+                <file name="video/windows/SDL_windowswindow.c" />
+                <file name="video/windows/SDL_windowswindow.h" />
+                <file name="video/windows/wmmsg.h" />
+            </section>
+            <section if="wayland">
+                <file name="video/wayland/SDL_waylandclipboard.c" />
+                <file name="video/wayland/SDL_waylandclipboard.h" />
+                <file name="video/wayland/SDL_waylandcolor.c" />
+                <file name="video/wayland/SDL_waylandcolor.h" />
+                <file name="video/wayland/SDL_waylanddatamanager.c" />
+                <file name="video/wayland/SDL_waylanddatamanager.h" />
+                <file name="video/wayland/SDL_waylanddyn.c" />
+                <file name="video/wayland/SDL_waylanddyn.h" />
+                <file name="video/wayland/SDL_waylandevents.c" />
+                <file name="video/wayland/SDL_waylandevents_c.h" />
+                <file name="video/wayland/SDL_waylandkeyboard.c" />
+                <file name="video/wayland/SDL_waylandkeyboard.h" />
+                <file name="video/wayland/SDL_waylandmessagebox.c" />
+                <file name="video/wayland/SDL_waylandmessagebox.h" />
+                <file name="video/wayland/SDL_waylandmouse.c" />
+                <file name="video/wayland/SDL_waylandmouse.h" />
+                <file name="video/wayland/SDL_waylandopengles.c" />
+                <file name="video/wayland/SDL_waylandopengles.h" />
+                <file name="video/wayland/SDL_waylandshmbuffer.c" />
+                <file name="video/wayland/SDL_waylandshmbuffer.h" />
+                <file name="video/wayland/SDL_waylandsym.h" />
+                <file name="video/wayland/SDL_waylandutil.c" />
+                <file name="video/wayland/SDL_waylandutil.h" />
+                <file name="video/wayland/SDL_waylandvideo.c" />
+                <file name="video/wayland/SDL_waylandvideo.h" />
+                <file name="video/wayland/SDL_waylandvulkan.c" />
+                <file name="video/wayland/SDL_waylandvulkan.h" />
+                <file name="video/wayland/SDL_waylandwindow.c" />
+                <file name="video/wayland/SDL_waylandwindow.h" />
+            </section>
+            <section if="vulkan">
+                <file name="video/khronos/vulkan/vk_icd.h" />
+                <file name="video/khronos/vulkan/vk_layer.h" />
+                <file name="video/khronos/vulkan/vk_platform.h" />
+                <file name="video/khronos/vulkan/vulkan.h" />
+                <file name="video/khronos/vulkan/vulkan_android.h" />
+                <file name="video/khronos/vulkan/vulkan_beta.h" />
+                <file name="video/khronos/vulkan/vulkan_core.h" />
+                <file name="video/khronos/vulkan/vulkan_directfb.h" />
+                <file name="video/khronos/vulkan/vulkan_fuchsia.h" />
+                <file name="video/khronos/vulkan/vulkan_ggp.h" />
+                <file name="video/khronos/vulkan/vulkan_ios.h" />
+                <file name="video/khronos/vulkan/vulkan_macos.h" />
+                <file name="video/khronos/vulkan/vulkan_metal.h" />
+                <file name="video/khronos/vulkan/vulkan_screen.h" />
+                <file name="video/khronos/vulkan/vulkan_vi.h" />
+                <file name="video/khronos/vulkan/vulkan_wayland.h" />
+                <file name="video/khronos/vulkan/vulkan_win32.h" />
+                <file name="video/khronos/vulkan/vulkan_xcb.h" />
+                <file name="video/khronos/vulkan/vulkan_xlib.h" />
+                <file name="video/khronos/vulkan/vulkan_xlib_xrandr.h" />
+            </section>
+            <section if="vivante">
+                <file name="video/vivante/SDL_vivanteopengles.c" />
+                <file name="video/vivante/SDL_vivanteopengles.h" />
+                <file name="video/vivante/SDL_vivanteplatform.c" />
+                <file name="video/vivante/SDL_vivanteplatform.h" />
+                <file name="video/vivante/SDL_vivantevideo.c" />
+                <file name="video/vivante/SDL_vivantevideo.h" />
+                <file name="video/vivante/SDL_vivantevulkan.c" />
+                <file name="video/vivante/SDL_vivantevulkan.h" />
+            </section>
+            <section if="vita">
+                <file name="video/vita/SDL_vitaframebuffer.c" />
+                <file name="video/vita/SDL_vitaframebuffer.h" />
+                <file name="video/vita/SDL_vitagles.c" />
+                <file name="video/vita/SDL_vitagles_pvr.c" />
+                <file name="video/vita/SDL_vitagl_pvr.c" />
+                <file name="video/vita/SDL_vitakeyboard.c" />
+                <file name="video/vita/SDL_vitakeyboard.h" />
+                <file name="video/vita/SDL_vitamessagebox.c" />
+                <file name="video/vita/SDL_vitamessagebox.h" />
+                <file name="video/vita/SDL_vitamouse.c" />
+                <file name="video/vita/SDL_vitamouse_c.h" />
+                <file name="video/vita/SDL_vitatouch.c" />
+                <file name="video/vita/SDL_vitatouch.h" />
+                <file name="video/vita/SDL_vitavideo.c" />
+                <file name="video/vita/SDL_vitavideo.h" />
+            </section>
+            <section if="riscos">
+                <file name="video/riscos/scancodes_riscos.h" />
+                <file name="video/riscos/SDL_riscosdefs.h" />
+                <file name="video/riscos/SDL_riscosevents.c" />
+                <file name="video/riscos/SDL_riscosevents_c.h" />
+                <file name="video/riscos/SDL_riscosframebuffer.c" />
+                <file name="video/riscos/SDL_riscosframebuffer_c.h" />
+                <file name="video/riscos/SDL_riscosmessagebox.c" />
+                <file name="video/riscos/SDL_riscosmessagebox.h" />
+                <file name="video/riscos/SDL_riscosmodes.c" />
+                <file name="video/riscos/SDL_riscosmodes.h" />
+                <file name="video/riscos/SDL_riscosmouse.c" />
+                <file name="video/riscos/SDL_riscosmouse.h" />
+                <file name="video/riscos/SDL_riscosvideo.c" />
+                <file name="video/riscos/SDL_riscosvideo.h" />
+                <file name="video/riscos/SDL_riscoswindow.c" />
+                <file name="video/riscos/SDL_riscoswindow.h" />
+            </section>
+            <section if="raspberry">
+                <file name="video/raspberry/SDL_rpievents.c" />
+                <file name="video/raspberry/SDL_rpievents_c.h" />
+                <file name="video/raspberry/SDL_rpimouse.c" />
+                <file name="video/raspberry/SDL_rpimouse.h" />
+                <file name="video/raspberry/SDL_rpiopengles.c" />
+                <file name="video/raspberry/SDL_rpiopengles.h" />
+                <file name="video/raspberry/SDL_rpivideo.c" />
+                <file name="video/raspberry/SDL_rpivideo.h" />
+            </section>
+            <section if="qnx">
+                <file name="video/qnx/SDL_qnx.h" />
+                <file name="video/qnx/SDL_qnxgl.c" />
+                <file name="video/qnx/SDL_qnxkeyboard.c" />
+                <file name="video/qnx/SDL_qnxvideo.c" />
+            </section>
+            <section if="psp">
+                <file name="video/psp/SDL_pspevents.c" />
+                <file name="video/psp/SDL_pspevents_c.h" />
+                <file name="video/psp/SDL_pspgl.c" />
+                <file name="video/psp/SDL_pspgl_c.h" />
+                <file name="video/psp/SDL_pspvideo.c" />
+                <file name="video/psp/SDL_pspvideo.h" />
+            </section>
+            <section if="ps2">
+                <file name="video/ps2/SDL_ps2video.c" />
+                <file name="video/ps2/SDL_ps2video.h" />
+            </section>
+            <section if="openvr">
+                <file name="video/openvr/openvr_capi.h" />
+                <file name="video/openvr/SDL_openvrvideo.c" />
+                <file name="video/openvr/SDL_openvrvideo.h" />
+            </section>
+            <section if="ngage">
+                <file name="video/ngage/SDL_ngagevideo.c" />
+                <file name="video/ngage/SDL_ngagevideo.h" />
+            </section>
+            <section if="n3ds">
+                <file name="video/n3ds/SDL_n3dsevents.c" />
+                <file name="video/n3ds/SDL_n3dsevents_c.h" />
+                <file name="video/n3ds/SDL_n3dsframebuffer.c" />
+                <file name="video/n3ds/SDL_n3dsframebuffer_c.h" />
+                <file name="video/n3ds/SDL_n3dsswkb.c" />
+                <file name="video/n3ds/SDL_n3dsswkb.h" />
+                <file name="video/n3ds/SDL_n3dstouch.c" />
+                <file name="video/n3ds/SDL_n3dstouch.h" />
+                <file name="video/n3ds/SDL_n3dsvideo.c" />
+                <file name="video/n3ds/SDL_n3dsvideo.h" />
+            </section>
+            <section if="kmsdrm">
+                <file name="video/kmsdrm/SDL_kmsdrmdyn.c" />
+                <file name="video/kmsdrm/SDL_kmsdrmdyn.h" />
+                <file name="video/kmsdrm/SDL_kmsdrmevents.c" />
+                <file name="video/kmsdrm/SDL_kmsdrmevents.h" />
+                <file name="video/kmsdrm/SDL_kmsdrmmouse.c" />
+                <file name="video/kmsdrm/SDL_kmsdrmmouse.h" />
+                <file name="video/kmsdrm/SDL_kmsdrmopengles.c" />
+                <file name="video/kmsdrm/SDL_kmsdrmopengles.h" />
+                <file name="video/kmsdrm/SDL_kmsdrmsym.h" />
+                <file name="video/kmsdrm/SDL_kmsdrmvideo.c" />
+                <file name="video/kmsdrm/SDL_kmsdrmvideo.h" />
+                <file name="video/kmsdrm/SDL_kmsdrmvulkan.c" />
+                <file name="video/kmsdrm/SDL_kmsdrmvulkan.h" />
+            </section>
+            <section if="haiku">
+                <file name="video/haiku/SDL_bclipboard.h" />
+                <file name="video/haiku/SDL_bevents.h" />
+                <file name="video/haiku/SDL_bframebuffer.h" />
+                <file name="video/haiku/SDL_bkeyboard.h" />
+                <file name="video/haiku/SDL_bmessagebox.h" />
+                <file name="video/haiku/SDL_bmodes.h" />
+                <file name="video/haiku/SDL_bopengl.h" />
+                <file name="video/haiku/SDL_bvideo.h" />
+                <file name="video/haiku/SDL_BWin.h" />
+                <file name="video/haiku/SDL_bwindow.h" />
+            </section>
+            <section if="gdk">
+                <file name="video/gdk/SDL_gdktextinput.h" />
+            </section>
+            <section if="emscripten">
+                <file name="video/emscripten/SDL_emscriptenevents.c" />
+                <file name="video/emscripten/SDL_emscriptenevents.h" />
+                <file name="video/emscripten/SDL_emscriptenframebuffer.c" />
+                <file name="video/emscripten/SDL_emscriptenframebuffer.h" />
+                <file name="video/emscripten/SDL_emscriptenmouse.c" />
+                <file name="video/emscripten/SDL_emscriptenmouse.h" />
+                <file name="video/emscripten/SDL_emscriptenopengles.c" />
+                <file name="video/emscripten/SDL_emscriptenopengles.h" />
+                <file name="video/emscripten/SDL_emscriptenvideo.c" />
+                <file name="video/emscripten/SDL_emscriptenvideo.h" />
+            </section>
+            <section if="directx">
+                <file name="video/directx/d3d12.h" />
+                <file name="video/directx/d3d12sdklayers.h" />
+                <file name="video/directx/SDL_d3d12.h" />
+                <file name="video/directx/SDL_d3d12_xbox_cmacros.h" />
+            </section>
+            <section if="cocoa">
+                <file name="video/cocoa/SDL_cocoaclipboard.h" />
+                <file name="video/cocoa/SDL_cocoaevents.h" />
+                <file name="video/cocoa/SDL_cocoakeyboard.h" />
+                <file name="video/cocoa/SDL_cocoamessagebox.h" />
+                <file name="video/cocoa/SDL_cocoametalview.h" />
+                <file name="video/cocoa/SDL_cocoamodes.h" />
+                <file name="video/cocoa/SDL_cocoamouse.h" />
+                <file name="video/cocoa/SDL_cocoaopengl.h" />
+                <file name="video/cocoa/SDL_cocoaopengles.h" />
+                <file name="video/cocoa/SDL_cocoapen.h" />
+                <file name="video/cocoa/SDL_cocoashape.h" />
+                <file name="video/cocoa/SDL_cocoavideo.h" />
+                <file name="video/cocoa/SDL_cocoavulkan.h" />
+                <file name="video/cocoa/SDL_cocoawindow.h" />
+            </section>
+            <section if="android">
+                <file name="video/android/SDL_androidclipboard.c" />
+                <file name="video/android/SDL_androidclipboard.h" />
+                <file name="video/android/SDL_androidevents.c" />
+                <file name="video/android/SDL_androidevents.h" />
+                <file name="video/android/SDL_androidgl.c" />
+                <file name="video/android/SDL_androidgl.h" />
+                <file name="video/android/SDL_androidkeyboard.c" />
+                <file name="video/android/SDL_androidkeyboard.h" />
+                <file name="video/android/SDL_androidmessagebox.c" />
+                <file name="video/android/SDL_androidmessagebox.h" />
+                <file name="video/android/SDL_androidmouse.c" />
+                <file name="video/android/SDL_androidmouse.h" />
+                <file name="video/android/SDL_androidpen.c" />
+                <file name="video/android/SDL_androidpen.h" />
+                <file name="video/android/SDL_androidtouch.c" />
+                <file name="video/android/SDL_androidtouch.h" />
+                <file name="video/android/SDL_androidvideo.c" />
+                <file name="video/android/SDL_androidvideo.h" />
+                <file name="video/android/SDL_androidvulkan.c" />
+                <file name="video/android/SDL_androidvulkan.h" />
+                <file name="video/android/SDL_androidwindow.c" />
+                <file name="video/android/SDL_androidwindow.h" />
+            </section>
+        </section>
+        <section if="unix">
+            <file name="core/unix/SDL_appid.c" />
+            <file name="core/unix/SDL_appid.h" />
+            <file name="core/unix/SDL_fribidi.c" />
+            <file name="core/unix/SDL_fribidi.h" />
+            <file name="core/unix/SDL_gtk.c" />
+            <file name="core/unix/SDL_gtk.h" />
+            <file name="core/unix/SDL_libthai.c" />
+            <file name="core/unix/SDL_libthai.h" />
+            <file name="core/unix/SDL_poll.c" />
+            <file name="core/unix/SDL_poll.h" />
+            <file name="filesystem/unix/SDL_sysfilesystem.c" />
+            <file name="misc/unix/SDL_sysurl.c" />
+            <file name="time/unix/SDL_systime.c" />
+            <file name="timer/unix/SDL_systimer.c" />
+            <file name="tray/unix/SDL_tray.c" />
+        </section>
+        <section if="SDL_SENSOR">
+            <file name="sensor/coremotion/SDL_coremotionsensor.h" />
+            <file name="sensor/dummy/SDL_dummysensor.c" />
+            <file name="sensor/dummy/SDL_dummysensor.h" />
+            <file name="sensor/SDL_sensor.c" />
+            <file name="sensor/SDL_sensor_c.h" />
+            <file name="sensor/SDL_syssensor.h" />
+            <section if="windows">
+                <file name="sensor/windows/SDL_windowssensor.c" />
+                <file name="sensor/windows/SDL_windowssensor.h" />
+            </section>
+            <section if="vita">
+                <file name="sensor/vita/SDL_vitasensor.c" />
+                <file name="sensor/vita/SDL_vitasensor.h" />
+            </section>
+            <section if="n3ds">
+                <file name="sensor/n3ds/SDL_n3dssensor.c" />
+            </section>
+            <section if="emscripten">
+                <file name="sensor/emscripten/SDL_emscriptensensor.c" />
+                <file name="sensor/emscripten/SDL_emscriptensensor.h" />
+            </section>
+            <section if="android">
+                <file name="sensor/android/SDL_androidsensor.c" />
+                <file name="sensor/android/SDL_androidsensor.h" />
+            </section>
+        </section>
+        <section if="riscos">
+            <file name="filesystem/riscos/SDL_sysfilesystem.c" />
+            <file name="misc/riscos/SDL_sysurl.c" />
+        </section>
+        <section if="SDL_RENDER">
+            <file name="render/SDL_d3dmath.h" />
+            <file name="render/SDL_render.c" />
+            <file name="render/SDL_render_debug_font.h" />
+            <file name="render/SDL_render_unsupported.c" />
+            <file name="render/SDL_sysrender.h" />
+            <file name="render/SDL_yuv_sw.c" />
+            <file name="render/SDL_yuv_sw_c.h" />
+            <file name="render/software/SDL_blendfillrect.c" />
+            <file name="render/software/SDL_blendfillrect.h" />
+            <file name="render/software/SDL_blendline.c" />
+            <file name="render/software/SDL_blendline.h" />
+            <file name="render/software/SDL_blendpoint.c" />
+            <file name="render/software/SDL_blendpoint.h" />
+            <file name="render/software/SDL_draw.h" />
+            <file name="render/software/SDL_drawline.c" />
+            <file name="render/software/SDL_drawline.h" />
+            <file name="render/software/SDL_drawpoint.c" />
+            <file name="render/software/SDL_drawpoint.h" />
+            <file name="render/software/SDL_render_sw.c" />
+            <file name="render/software/SDL_render_sw_c.h" />
+            <file name="render/software/SDL_triangle.c" />
+            <file name="render/software/SDL_triangle.h" />
+            <section if="vulkan">
+                <file name="render/vulkan/SDL_render_vulkan.c" />
+                <file name="render/vulkan/SDL_shaders_vulkan.c" />
+                <file name="render/vulkan/SDL_shaders_vulkan.h" />
+                <file name="render/vulkan/VULKAN_PixelShader_Advanced.h" />
+                <file name="render/vulkan/VULKAN_PixelShader_Advanced_YUV.h" />
+                <file name="render/vulkan/VULKAN_PixelShader_Colors.h" />
+                <file name="render/vulkan/VULKAN_PixelShader_Textures.h" />
+                <file name="render/vulkan/VULKAN_PixelShader_Textures_YUV.h" />
+                <file name="render/vulkan/VULKAN_VertexShader.h" />
+            </section>
+            <section if="vitagxm">
+                <file name="render/vitagxm/SDL_render_vita_gxm.c" />
+                <file name="render/vitagxm/SDL_render_vita_gxm_memory.c" />
+                <file name="render/vitagxm/SDL_render_vita_gxm_memory.h" />
+                <file name="render/vitagxm/SDL_render_vita_gxm_shaders.h" />
+                <file name="render/vitagxm/SDL_render_vita_gxm_tools.c" />
+                <file name="render/vitagxm/SDL_render_vita_gxm_tools.h" />
+                <file name="render/vitagxm/SDL_render_vita_gxm_types.h" />
+            </section>
+            <section if="psp">
+                <file name="render/psp/SDL_render_psp.c" />
+                <file name="render/psp/SDL_render_psp_c.h" />
+            </section>
+            <section if="ps2">
+                <file name="render/ps2/SDL_render_ps2.c" />
+            </section>
+            <section if="opengles2">
+                <file name="render/opengles2/SDL_gles2funcs.h" />
+                <file name="render/opengles2/SDL_render_gles2.c" />
+                <file name="render/opengles2/SDL_shaders_gles2.c" />
+                <file name="render/opengles2/SDL_shaders_gles2.h" />
+            </section>
+            <section if="opengl">
+                <file name="render/opengl/SDL_glfuncs.h" />
+                <file name="render/opengl/SDL_render_gl.c" />
+                <file name="render/opengl/SDL_shaders_gl.c" />
+                <file name="render/opengl/SDL_shaders_gl.h" />
+            </section>
+            <section if="ngage">
+                <file name="render/ngage/SDL_render_ngage.c" />
+                <file name="render/ngage/SDL_render_ngage_c.h" />
+            </section>
+            <section if="metal">
+                <file name="render/metal/SDL_shaders_metal_ios.h" />
+                <file name="render/metal/SDL_shaders_metal_iphonesimulator.h" />
+                <file name="render/metal/SDL_shaders_metal_macos.h" />
+                <file name="render/metal/SDL_shaders_metal_tvos.h" />
+                <file name="render/metal/SDL_shaders_metal_tvsimulator.h" />
+            </section>
+            <section if="gpu">
+                <file name="render/gpu/SDL_gpu_util.h" />
+                <file name="render/gpu/SDL_pipeline_gpu.c" />
+                <file name="render/gpu/SDL_pipeline_gpu.h" />
+                <file name="render/gpu/SDL_render_gpu.c" />
+                <file name="render/gpu/SDL_shaders_gpu.c" />
+                <file name="render/gpu/SDL_shaders_gpu.h" />
+                <file name="render/gpu/shaders/color.frag.dxil.h" />
+                <file name="render/gpu/shaders/color.frag.msl.h" />
+                <file name="render/gpu/shaders/color.frag.spv.h" />
+                <file name="render/gpu/shaders/dxil.h" />
+                <file name="render/gpu/shaders/linepoint.vert.dxil.h" />
+                <file name="render/gpu/shaders/linepoint.vert.msl.h" />
+                <file name="render/gpu/shaders/linepoint.vert.spv.h" />
+                <file name="render/gpu/shaders/msl.h" />
+                <file name="render/gpu/shaders/spir-v.h" />
+                <file name="render/gpu/shaders/texture_advanced.frag.dxil.h" />
+                <file name="render/gpu/shaders/texture_advanced.frag.msl.h" />
+                <file name="render/gpu/shaders/texture_advanced.frag.spv.h" />
+                <file name="render/gpu/shaders/texture_rgb.frag.dxil.h" />
+                <file name="render/gpu/shaders/texture_rgb.frag.msl.h" />
+                <file name="render/gpu/shaders/texture_rgb.frag.spv.h" />
+                <file name="render/gpu/shaders/texture_rgba.frag.dxil.h" />
+                <file name="render/gpu/shaders/texture_rgba.frag.msl.h" />
+                <file name="render/gpu/shaders/texture_rgba.frag.spv.h" />
+                <file name="render/gpu/shaders/tri_color.vert.dxil.h" />
+                <file name="render/gpu/shaders/tri_color.vert.msl.h" />
+                <file name="render/gpu/shaders/tri_color.vert.spv.h" />
+                <file name="render/gpu/shaders/tri_texture.vert.dxil.h" />
+                <file name="render/gpu/shaders/tri_texture.vert.msl.h" />
+                <file name="render/gpu/shaders/tri_texture.vert.spv.h" />
+            </section>
+            <section if="direct3d12">
+                <file name="render/direct3d12/D3D12_PixelShader_Advanced.h" />
+                <file name="render/direct3d12/D3D12_PixelShader_Colors.h" />
+                <file name="render/direct3d12/D3D12_PixelShader_Textures.h" />
+                <file name="render/direct3d12/D3D12_RootSig_Advanced.h" />
+                <file name="render/direct3d12/D3D12_RootSig_Color.h" />
+                <file name="render/direct3d12/D3D12_RootSig_Texture.h" />
+                <file name="render/direct3d12/D3D12_VertexShader_Advanced.h" />
+                <file name="render/direct3d12/D3D12_VertexShader_Color.h" />
+                <file name="render/direct3d12/D3D12_VertexShader_Texture.h" />
+                <file name="render/direct3d12/SDL_render_d3d12.c" />
+                <file name="render/direct3d12/SDL_render_d3d12_xbox.h" />
+                <file name="render/direct3d12/SDL_shaders_d3d12.c" />
+                <file name="render/direct3d12/SDL_shaders_d3d12.h" />
+            </section>
+            <section if="direct3d11">
+                <file name="render/direct3d11/D3D11_PixelShader_Advanced.h" />
+                <file name="render/direct3d11/D3D11_PixelShader_Colors.h" />
+                <file name="render/direct3d11/D3D11_PixelShader_Textures.h" />
+                <file name="render/direct3d11/D3D11_VertexShader.h" />
+                <file name="render/direct3d11/SDL_render_d3d11.c" />
+                <file name="render/direct3d11/SDL_shaders_d3d11.c" />
+                <file name="render/direct3d11/SDL_shaders_d3d11.h" />
+            </section>
+            <section if="direct3d">
+                <file name="render/direct3d/D3D9_PixelShader_Palette.h" />
+                <file name="render/direct3d/D3D9_PixelShader_Palette_Linear.h" />
+                <file name="render/direct3d/D3D9_PixelShader_Palette_Nearest.h" />
+                <file name="render/direct3d/D3D9_PixelShader_YUV.h" />
+                <file name="render/direct3d/SDL_render_d3d.c" />
+                <file name="render/direct3d/SDL_shaders_d3d.c" />
+                <file name="render/direct3d/SDL_shaders_d3d.h" />
+            </section>
+        </section>
+        <section if="psp">
+            <file name="filesystem/psp/SDL_sysfilesystem.c" />
+            <file name="main/psp/SDL_sysmain_runapp.c" />
+            <file name="thread/psp/SDL_sysmutex.c" />
+            <file name="thread/psp/SDL_sysmutex_c.h" />
+            <file name="thread/psp/SDL_syssem.c" />
+            <file name="thread/psp/SDL_systhread.c" />
+            <file name="thread/psp/SDL_systhread_c.h" />
+            <file name="time/psp/SDL_systime.c" />
+            <file name="timer/psp/SDL_systimer.c" />
+        </section>
+        <section if="ps2">
+            <file name="filesystem/ps2/SDL_sysfilesystem.c" />
+            <file name="main/ps2/SDL_sysmain_runapp.c" />
+            <file name="thread/ps2/SDL_syssem.c" />
+            <file name="thread/ps2/SDL_systhread.c" />
+            <file name="thread/ps2/SDL_systhread_c.h" />
+            <file name="time/ps2/SDL_systime.c" />
+            <file name="timer/ps2/SDL_systimer.c" />
+        </section>
+        <section if="posix">
+            <file name="filesystem/posix/SDL_sysfsops.c" />
+            <file name="process/posix/SDL_posixprocess.c" />
+        </section>
+        <section if="openbsd">
+            <file name="core/openbsd/SDL_wscons.h" />
+            <file name="core/openbsd/SDL_wscons_kbd.c" />
+            <file name="core/openbsd/SDL_wscons_mouse.c" />
+        </section>
+        <section if="ngage">
+            <file name="core/ngage/SDL_ngage.h" />
+            <file name="filesystem/ngage/SDL_sysfilesystem.c" />
+            <file name="main/ngage/SDL_sysmain_callbacks.c" />
+        </section>
+        <section if="n3ds">
+            <file name="filesystem/n3ds/SDL_sysfilesystem.c" />
+            <file name="io/n3ds/SDL_iostreamromfs.c" />
+            <file name="io/n3ds/SDL_iostreamromfs.h" />
+            <file name="main/n3ds/SDL_sysmain_runapp.c" />
+            <file name="thread/n3ds/SDL_sysmutex.c" />
+            <file name="thread/n3ds/SDL_sysmutex_c.h" />
+            <file name="thread/n3ds/SDL_syssem.c" />
+            <file name="thread/n3ds/SDL_systhread.c" />
+            <file name="thread/n3ds/SDL_systhread_c.h" />
+            <file name="time/n3ds/SDL_systime.c" />
+            <file name="timer/n3ds/SDL_systimer.c" />
+        </section>
+        <section if="SDL_LOCALE">
+            <file name="locale/dummy/SDL_syslocale.c" />
+            <file name="locale/SDL_locale.c" />
+            <file name="locale/SDL_syslocale.h" />
+            <section if="windows">
+                <file name="locale/windows/SDL_syslocale.c" />
+            </section>
+            <section if="vita">
+                <file name="locale/vita/SDL_syslocale.c" />
+            </section>
+            <section if="unix">
+                <file name="locale/unix/SDL_syslocale.c" />
+            </section>
+            <section if="psp">
+                <file name="locale/psp/SDL_syslocale.c" />
+            </section>
+            <section if="n3ds">
+                <file name="locale/n3ds/SDL_syslocale.c" />
+            </section>
+            <section if="emscripten">
+                <file name="locale/emscripten/SDL_syslocale.c" />
+            </section>
+            <section if="android">
+                <file name="locale/android/SDL_syslocale.c" />
+            </section>
+        </section>
+        <section if="linux">
+            <file name="core/linux/SDL_dbus.c" />
+            <file name="core/linux/SDL_dbus.h" />
+            <file name="core/linux/SDL_evdev.c" />
+            <file name="core/linux/SDL_evdev.h" />
+            <file name="core/linux/SDL_evdev_capabilities.c" />
+            <file name="core/linux/SDL_evdev_capabilities.h" />
+            <file name="core/linux/SDL_evdev_kbd.c" />
+            <file name="core/linux/SDL_evdev_kbd.h" />
+            <file name="core/linux/SDL_evdev_kbd_default_accents.h" />
+            <file name="core/linux/SDL_evdev_kbd_default_keymap.h" />
+            <file name="core/linux/SDL_fcitx.c" />
+            <file name="core/linux/SDL_fcitx.h" />
+            <file name="core/linux/SDL_ibus.c" />
+            <file name="core/linux/SDL_ibus.h" />
+            <file name="core/linux/SDL_ime.c" />
+            <file name="core/linux/SDL_ime.h" />
+            <file name="core/linux/SDL_progressbar.c" />
+            <file name="core/linux/SDL_progressbar.h" />
+            <file name="core/linux/SDL_system_theme.c" />
+            <file name="core/linux/SDL_system_theme.h" />
+            <file name="core/linux/SDL_threadprio.c" />
+            <file name="core/linux/SDL_udev.c" />
+            <file name="core/linux/SDL_udev.h" />
+        </section>
+        <section if="SDL_JOYSTICK">
+            <file name="joystick/controller_list.h" />
+            <file name="joystick/controller_type.c" />
+            <file name="joystick/controller_type.h" />
+            <file name="joystick/dummy/SDL_sysjoystick.c" />
+            <file name="joystick/SDL_gamepad.c" />
+            <file name="joystick/SDL_gamepad_c.h" />
+            <file name="joystick/SDL_gamepad_db.h" />
+            <file name="joystick/SDL_joystick.c" />
+            <file name="joystick/SDL_joystick_c.h" />
+            <file name="joystick/SDL_steam_virtual_gamepad.c" />
+            <file name="joystick/SDL_steam_virtual_gamepad.h" />
+            <file name="joystick/SDL_sysjoystick.h" />
+            <file name="joystick/usb_ids.h" />
+            <section if="windows">
+                <file name="joystick/windows/SDL_dinputjoystick.c" />
+                <file name="joystick/windows/SDL_dinputjoystick_c.h" />
+                <file name="joystick/windows/SDL_rawinputjoystick.c" />
+                <file name="joystick/windows/SDL_rawinputjoystick_c.h" />
+                <file name="joystick/windows/SDL_windowsjoystick.c" />
+                <file name="joystick/windows/SDL_windowsjoystick_c.h" />
+                <file name="joystick/windows/SDL_windows_gaming_input.c" />
+                <file name="joystick/windows/SDL_xinputjoystick.c" />
+                <file name="joystick/windows/SDL_xinputjoystick_c.h" />
+            </section>
+            <section if="vita">
+                <file name="joystick/vita/SDL_sysjoystick.c" />
+            </section>
+            <section if="virtual">
+                <file name="joystick/virtual/SDL_virtualjoystick.c" />
+                <file name="joystick/virtual/SDL_virtualjoystick_c.h" />
+            </section>
+            <section if="psp">
+                <file name="joystick/psp/SDL_sysjoystick.c" />
+            </section>
+            <section if="ps2">
+                <file name="joystick/ps2/SDL_sysjoystick.c" />
+            </section>
+            <section if="n3ds">
+                <file name="joystick/n3ds/SDL_sysjoystick.c" />
+            </section>
+            <section if="linux">
+                <file name="joystick/linux/SDL_sysjoystick.c" />
+                <file name="joystick/linux/SDL_sysjoystick_c.h" />
+            </section>
+            <section if="hidapi">
+                <file name="joystick/hidapi/SDL_hidapijoystick.c" />
+                <file name="joystick/hidapi/SDL_hidapijoystick_c.h" />
+                <file name="joystick/hidapi/SDL_hidapi_8bitdo.c" />
+                <file name="joystick/hidapi/SDL_hidapi_combined.c" />
+                <file name="joystick/hidapi/SDL_hidapi_flydigi.c" />
+                <file name="joystick/hidapi/SDL_hidapi_flydigi.h" />
+                <file name="joystick/hidapi/SDL_hidapi_gamecube.c" />
+                <file name="joystick/hidapi/SDL_hidapi_gip.c" />
+                <file name="joystick/hidapi/SDL_hidapi_lg4ff.c" />
+                <file name="joystick/hidapi/SDL_hidapi_luna.c" />
+                <file name="joystick/hidapi/SDL_hidapi_nintendo.h" />
+                <file name="joystick/hidapi/SDL_hidapi_ps3.c" />
+                <file name="joystick/hidapi/SDL_hidapi_ps4.c" />
+                <file name="joystick/hidapi/SDL_hidapi_ps5.c" />
+                <file name="joystick/hidapi/SDL_hidapi_rumble.c" />
+                <file name="joystick/hidapi/SDL_hidapi_rumble.h" />
+                <file name="joystick/hidapi/SDL_hidapi_shield.c" />
+                <file name="joystick/hidapi/SDL_hidapi_sinput.c" />
+                <file name="joystick/hidapi/SDL_hidapi_sinput.h" />
+                <file name="joystick/hidapi/SDL_hidapi_stadia.c" />
+                <file name="joystick/hidapi/SDL_hidapi_steam.c" />
+                <file name="joystick/hidapi/SDL_hidapi_steamdeck.c" />
+                <file name="joystick/hidapi/SDL_hidapi_steam_hori.c" />
+                <file name="joystick/hidapi/SDL_hidapi_steam_triton.c" />
+                <file name="joystick/hidapi/SDL_hidapi_switch.c" />
+                <file name="joystick/hidapi/SDL_hidapi_switch2.c" />
+                <file name="joystick/hidapi/SDL_hidapi_wii.c" />
+                <file name="joystick/hidapi/SDL_hidapi_xbox360.c" />
+                <file name="joystick/hidapi/SDL_hidapi_xbox360w.c" />
+                <file name="joystick/hidapi/SDL_hidapi_xboxone.c" />
+                <file name="joystick/hidapi/SDL_hidapi_zuiki.c" />
+                <file name="joystick/hidapi/SDL_report_descriptor.c" />
+                <file name="joystick/hidapi/SDL_report_descriptor.h" />
+                <file name="joystick/hidapi/steam/controller_constants.h" />
+                <file name="joystick/hidapi/steam/controller_structs.h" />
+            </section>
+            <section if="emscripten">
+                <file name="joystick/emscripten/SDL_sysjoystick.c" />
+                <file name="joystick/emscripten/SDL_sysjoystick_c.h" />
+            </section>
+            <section if="darwin">
+                <file name="joystick/darwin/SDL_iokitjoystick.c" />
+                <file name="joystick/darwin/SDL_iokitjoystick_c.h" />
+            </section>
+            <section if="bsd">
+                <file name="joystick/bsd/SDL_bsdjoystick.c" />
+            </section>
+            <section if="apple">
+                <file name="joystick/apple/SDL_mfijoystick_c.h" />
+            </section>
+            <section if="android">
+                <file name="joystick/android/SDL_sysjoystick.c" />
+                <file name="joystick/android/SDL_sysjoystick_c.h" />
+            </section>
+        </section>
+        <section if="SDL_HIDAPI">
+            <file name="hidapi/hidtest/test.c" />
+            <file name="hidapi/libusb/hid.c" />
+            <file name="hidapi/libusb/hidapi_libusb.h" />
+            <file name="hidapi/libusb/hidapi_thread_pthread.h" />
+            <file name="hidapi/libusb/hidapi_thread_sdl.h" />
+            <file name="hidapi/SDL_hidapi.c" />
+            <file name="hidapi/SDL_hidapi_android.h" />
+            <file name="hidapi/SDL_hidapi_c.h" />
+            <file name="hidapi/SDL_hidapi_ios.h" />
+            <file name="hidapi/SDL_hidapi_libusb.h" />
+            <file name="hidapi/SDL_hidapi_linux.h" />
+            <file name="hidapi/SDL_hidapi_mac.h" />
+            <file name="hidapi/SDL_hidapi_netbsd.h" />
+            <file name="hidapi/SDL_hidapi_steamxbox.h" />
+            <file name="hidapi/SDL_hidapi_windows.h" />
+            <file name="hidapi/testgui/mac_support.h" />
+            <section if="windows">
+                <file name="hidapi/windows/hid.c" />
+                <file name="hidapi/windows/hidapi_cfgmgr32.h" />
+                <file name="hidapi/windows/hidapi_descriptor_reconstruct.c" />
+                <file name="hidapi/windows/hidapi_descriptor_reconstruct.h" />
+                <file name="hidapi/windows/hidapi_hidclass.h" />
+                <file name="hidapi/windows/hidapi_hidpi.h" />
+                <file name="hidapi/windows/hidapi_hidsdi.h" />
+                <file name="hidapi/windows/hidapi_winapi.h" />
+                <file name="hidapi/windows/pp_data_dump/pp_data_dump.c" />
+                <file name="hidapi/windows/test/hid_report_reconstructor_test.c" />
+            </section>
+            <section if="netbsd">
+                <file name="hidapi/netbsd/hid.c" />
+            </section>
+            <section if="mac">
+                <file name="hidapi/mac/hid.c" />
+                <file name="hidapi/mac/hidapi_darwin.h" />
+            </section>
+            <section if="linux">
+                <file name="hidapi/linux/hid.c" />
+            </section>
+            <section if="hidapi">
+                <file name="hidapi/hidapi/hidapi.h" />
+            </section>
+            <section if="android">
+                <file name="hidapi/android/hid.h" />
+            </section>
+        </section>
+        <section if="SDL_HAPTIC">
+            <file name="haptic/dummy/SDL_syshaptic.c" />
+            <file name="haptic/SDL_haptic.c" />
+            <file name="haptic/SDL_haptic_c.h" />
+            <file name="haptic/SDL_syshaptic.h" />
+            <section if="windows">
+                <file name="haptic/windows/SDL_dinputhaptic.c" />
+                <file name="haptic/windows/SDL_dinputhaptic_c.h" />
+                <file name="haptic/windows/SDL_windowshaptic.c" />
+                <file name="haptic/windows/SDL_windowshaptic_c.h" />
+            </section>
+            <section if="linux">
+                <file name="haptic/linux/SDL_syshaptic.c" />
+            </section>
+            <section if="hidapi">
+                <file name="haptic/hidapi/SDL_hidapihaptic.c" />
+                <file name="haptic/hidapi/SDL_hidapihaptic.h" />
+                <file name="haptic/hidapi/SDL_hidapihaptic_c.h" />
+                <file name="haptic/hidapi/SDL_hidapihaptic_lg4ff.c" />
+            </section>
+            <section if="darwin">
+                <file name="haptic/darwin/SDL_syshaptic.c" />
+                <file name="haptic/darwin/SDL_syshaptic_c.h" />
+            </section>
+            <section if="android">
+                <file name="haptic/android/SDL_syshaptic.c" />
+                <file name="haptic/android/SDL_syshaptic_c.h" />
+            </section>
+        </section>
+        <section if="haiku">
+            <file name="core/haiku/SDL_BApp.h" />
+            <file name="core/haiku/SDL_BeApp.h" />
+            <file name="timer/haiku/SDL_systimer.c" />
+        </section>
+        <section if="SDL_GPU">
+            <file name="gpu/SDL_gpu.c" />
+            <file name="gpu/SDL_sysgpu.h" />
+            <section if="vulkan">
+                <file name="gpu/vulkan/SDL_gpu_vulkan.c" />
+                <file name="gpu/vulkan/SDL_gpu_vulkan_vkfuncs.h" />
+            </section>
+            <section if="metal">
+                <file name="gpu/metal/Metal_Blit.h" />
+            </section>
+            <section if="d3d12">
+                <file name="gpu/d3d12/D3D12_Blit.h" />
+                <file name="gpu/d3d12/SDL_gpu_d3d12.c" />
+            </section>
+        </section>
+        <section if="gdk">
+            <file name="core/gdk/SDL_gdk.h" />
+        </section>
+        <section if="freebsd">
+            <file name="core/freebsd/SDL_evdev_kbd_default_keyaccmap.h" />
+            <file name="core/freebsd/SDL_evdev_kbd_freebsd.c" />
+        </section>
+        <section if="emscripten">
+            <file name="filesystem/emscripten/SDL_sysfilesystem.c" />
+            <file name="main/emscripten/SDL_sysmain_callbacks.c" />
+            <file name="main/emscripten/SDL_sysmain_runapp.c" />
+            <file name="misc/emscripten/SDL_sysurl.c" />
+        </section>
+        <section if="SDL_DIALOG">
+            <file name="dialog/dummy/SDL_dummydialog.c" />
+            <file name="dialog/SDL_dialog.c" />
+            <file name="dialog/SDL_dialog.h" />
+            <file name="dialog/SDL_dialog_utils.c" />
+            <file name="dialog/SDL_dialog_utils.h" />
+            <section if="windows">
+                <file name="dialog/windows/SDL_windowsdialog.c" />
+            </section>
+            <section if="unix">
+                <file name="dialog/unix/SDL_portaldialog.c" />
+                <file name="dialog/unix/SDL_portaldialog.h" />
+                <file name="dialog/unix/SDL_unixdialog.c" />
+                <file name="dialog/unix/SDL_zenitydialog.c" />
+                <file name="dialog/unix/SDL_zenitydialog.h" />
+                <file name="dialog/unix/SDL_zenitymessagebox.c" />
+                <file name="dialog/unix/SDL_zenitymessagebox.h" />
+            </section>
+            <section if="android">
+                <file name="dialog/android/SDL_androiddialog.c" />
+            </section>
+        </section>
+        <section if="SDL_CAMERA">
+            <file name="camera/dummy/SDL_camera_dummy.c" />
+            <file name="camera/SDL_camera.c" />
+            <file name="camera/SDL_camera_c.h" />
+            <file name="camera/SDL_syscamera.h" />
+            <section if="vita">
+                <file name="camera/vita/SDL_camera_vita.c" />
+            </section>
+            <section if="v4l2">
+                <file name="camera/v4l2/SDL_camera_v4l2.c" />
+            </section>
+            <section if="pipewire">
+                <file name="camera/pipewire/SDL_camera_pipewire.c" />
+            </section>
+            <section if="mediafoundation">
+                <file name="camera/mediafoundation/SDL_camera_mediafoundation.c" />
+            </section>
+            <section if="emscripten">
+                <file name="camera/emscripten/SDL_camera_emscripten.c" />
+            </section>
+            <section if="android">
+                <file name="camera/android/SDL_camera_android.c" />
+            </section>
+        </section>
+        <section if="SDL_AUDIO">
+            <file name="audio/coreaudio/SDL_coreaudio.h" />
+            <file name="audio/dummy/SDL_dummyaudio.c" />
+            <file name="audio/dummy/SDL_dummyaudio.h" />
+            <file name="audio/SDL_audio.c" />
+            <file name="audio/SDL_audiocvt.c" />
+            <file name="audio/SDL_audiodev.c" />
+            <file name="audio/SDL_audiodev_c.h" />
+            <file name="audio/SDL_audioqueue.c" />
+            <file name="audio/SDL_audioqueue.h" />
+            <file name="audio/SDL_audioresample.c" />
+            <file name="audio/SDL_audioresample.h" />
+            <file name="audio/SDL_audiotypecvt.c" />
+            <file name="audio/SDL_audio_c.h" />
+            <file name="audio/SDL_audio_channel_converters.h" />
+            <file name="audio/SDL_mixer.c" />
+            <file name="audio/SDL_sysaudio.h" />
+            <file name="audio/SDL_wave.c" />
+            <file name="audio/SDL_wave.h" />
+            <section if="wasapi">
+                <file name="audio/wasapi/SDL_wasapi.c" />
+                <file name="audio/wasapi/SDL_wasapi.h" />
+            </section>
+            <section if="vita">
+                <file name="audio/vita/SDL_vitaaudio.c" />
+                <file name="audio/vita/SDL_vitaaudio.h" />
+            </section>
+            <section if="sndio">
+                <file name="audio/sndio/SDL_sndioaudio.c" />
+                <file name="audio/sndio/SDL_sndioaudio.h" />
+            </section>
+            <section if="qnx">
+                <file name="audio/qnx/SDL_qsa_audio.c" />
+                <file name="audio/qnx/SDL_qsa_audio.h" />
+            </section>
+            <section if="pulseaudio">
+                <file name="audio/pulseaudio/SDL_pulseaudio.c" />
+                <file name="audio/pulseaudio/SDL_pulseaudio.h" />
+            </section>
+            <section if="psp">
+                <file name="audio/psp/SDL_pspaudio.c" />
+                <file name="audio/psp/SDL_pspaudio.h" />
+            </section>
+            <section if="ps2">
+                <file name="audio/ps2/SDL_ps2audio.c" />
+                <file name="audio/ps2/SDL_ps2audio.h" />
+            </section>
+            <section if="pipewire">
+                <file name="audio/pipewire/SDL_pipewire.c" />
+                <file name="audio/pipewire/SDL_pipewire.h" />
+            </section>
+            <section if="openslES">
+                <file name="audio/openslES/SDL_openslES.c" />
+                <file name="audio/openslES/SDL_openslES.h" />
+            </section>
+            <section if="ngage">
+                <file name="audio/ngage/SDL_ngageaudio.c" />
+                <file name="audio/ngage/SDL_ngageaudio.h" />
+            </section>
+            <section if="netbsd">
+                <file name="audio/netbsd/SDL_netbsdaudio.c" />
+                <file name="audio/netbsd/SDL_netbsdaudio.h" />
+            </section>
+            <section if="n3ds">
+                <file name="audio/n3ds/SDL_n3dsaudio.c" />
+                <file name="audio/n3ds/SDL_n3dsaudio.h" />
+            </section>
+            <section if="jack">
+                <file name="audio/jack/SDL_jackaudio.c" />
+                <file name="audio/jack/SDL_jackaudio.h" />
+            </section>
+            <section if="haiku">
+                <file name="audio/haiku/SDL_haikuaudio.h" />
+            </section>
+            <section if="emscripten">
+                <file name="audio/emscripten/SDL_emscriptenaudio.c" />
+                <file name="audio/emscripten/SDL_emscriptenaudio.h" />
+            </section>
+            <section if="dsp">
+                <file name="audio/dsp/SDL_dspaudio.c" />
+                <file name="audio/dsp/SDL_dspaudio.h" />
+            </section>
+            <section if="disk">
+                <file name="audio/disk/SDL_diskaudio.c" />
+                <file name="audio/disk/SDL_diskaudio.h" />
+            </section>
+            <section if="directsound">
+                <file name="audio/directsound/SDL_directsound.c" />
+                <file name="audio/directsound/SDL_directsound.h" />
+            </section>
+            <section if="alsa">
+                <file name="audio/alsa/SDL_alsa_audio.c" />
+                <file name="audio/alsa/SDL_alsa_audio.h" />
+            </section>
+            <section if="aaudio">
+                <file name="audio/aaudio/SDL_aaudio.c" />
+                <file name="audio/aaudio/SDL_aaudio.h" />
+                <file name="audio/aaudio/SDL_aaudiofuncs.h" />
+            </section>
+        </section>
+        <section if="android">
+            <file name="core/android/SDL_android.c" />
+            <file name="core/android/SDL_android.h" />
+            <file name="filesystem/android/SDL_sysfilesystem.c" />
+            <file name="misc/android/SDL_sysurl.c" />
+        </section>
+    </files>
+
+    <target id='windows' tool="exe" outdir="export">
+        <files id="src" />
+    </target>
+
+    <linker id="exe" replace="true">
+        <lib name="${this_dir}/libs/SDL3-static-x64-windows.lib" if="HXCPP_M64" />
+        <lib name="${this_dir}/libs/SDL3-static-x86-windows.lib" if="HXCPP_M32" />
+
+        <!-- Just in case the compiler doesn't link them-->
+        <lib name="kernel32.lib" />
+        <lib name="gdi32.lib" />
+        <lib name="version.lib" />
+
+        <lib name="winmm.lib" />
+        <lib name="imm32.lib" />
+        <lib name="setupapi.lib" />
+        <lib name="cfgmgr32.lib" />
+        <lib name="ole32.lib" />
+        <lib name="msvcrt.lib" />
+        <lib name="vcruntime.lib" />
+        <lib name="ucrt.lib" />
+        <lib name="oldnames.lib" />
+        <lib name="advapi32.lib" />
+        <lib name="shell32.lib" />
+        <lib name="oleaut32.lib" />
+        <lib name="legacy_stdio_definitions.lib" />
+
+        <fromfile value="all_objs" />
+    </linker>
+</xml>
