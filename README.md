@@ -12,3 +12,6 @@ In the future i'll include some small examples of how to do some stuff related t
 
 # WIP
 This library is still being made, if you want find a bug or want an specific feature please don't hesitate to ask for it.
+
+# Mapper.hx
+This is a small script I used to automate the grabbing of all SDL files in a XML format. It will output a file called traced.hx that contains them all, it even separates them per platform and define
