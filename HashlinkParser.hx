@@ -8,7 +8,7 @@ import haxe.io.Path;
 using StringTools;
 
 /**
- * This script grabs all the files in the sdl source and appends the HL_NAME and DEFINE_PRIM for each. 
+ * This script grabs all the files in the sdl source and appends the HL_NAME and DEFINE_PRIM for each. WIP
  */
 class HashlinkParser {
 	static var translationMap:Map<String, String> = [
