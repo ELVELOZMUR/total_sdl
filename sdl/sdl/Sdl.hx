@@ -1,4 +1,4 @@
-package;
+package sdl;
 
 #if cpp
 import cpp.NativeString;

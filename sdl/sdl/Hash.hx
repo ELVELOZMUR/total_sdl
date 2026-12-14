@@ -1,4 +1,4 @@
-package;
+package sdl;
 
 import cpp.UInt32;
 import cpp.ConstStar;

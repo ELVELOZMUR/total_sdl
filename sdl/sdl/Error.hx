@@ -1,4 +1,4 @@
-package;
+package sdl;
 
 import cpp.ConstCharStar;
 

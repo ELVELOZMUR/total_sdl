@@ -1,11 +1,10 @@
-package;
+package sdl;
 
-import geom.Rect.SDL_Rect;
-import Hash.SDL_HashTable;
-import Surface.SDL_Surface;
+import sdl.geom.Rect;
+import sdl.Hash;
+import sdl.Surface;
 import cpp.UInt8;
-import Color.SDL_PixelFormatDetails;
-import Color.SDL_Palette;
+import sdl.Color;
 import cpp.ConstStar;
 import cpp.RawPointer;
 import cpp.UInt32;

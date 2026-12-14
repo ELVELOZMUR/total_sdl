@@ -1,4 +1,4 @@
-package;
+package sdl;
 
 import cpp.RawPointer;
 import cpp.UInt8;

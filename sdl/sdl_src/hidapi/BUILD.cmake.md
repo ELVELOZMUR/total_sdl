@@ -207,7 +207,7 @@ This is done to let the host project's developer decide what is important (what 
 		set(CMAKE_INSTALL_LIBDIR "lib64")
 		add_subdirectory(hidapi)
 		```
-	- HIDAPI prints its version during the configuration when built as a standalone package; to enable this for subdirectory builds - set `HIDAPI_PRINT_VERSION` to TRUE before including HIDAPI;
+	- HIDAPI prints its version during the configuration when built as a standalone package sdl; to enable this for subdirectory builds - set `HIDAPI_PRINT_VERSION` to TRUE before including HIDAPI;
 
 3) In a subdirectory build, HIDAPI _doesn't modify or set any of the CMake variables_ that may change the build behavior.
     For instance, in a _standalone build_, if CMAKE_BUILD_TYPE or BUILD_SHARED_LIBS variables are not set, those are defaulted to "Release" and "TRUE" explicitly.

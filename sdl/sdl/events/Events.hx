@@ -1,4 +1,4 @@
-package events;
+package sdl.events;
 
 import cpp.Int16;
 import cpp.UInt16;

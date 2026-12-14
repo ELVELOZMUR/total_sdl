@@ -1,12 +1,15 @@
 {
     "name": "total_sdl",
-    "contributors": ["ELVELOZMUR"],
+    "url": "https://github.com/ELVELOZMUR/total_sdl",
+    "contributors": [
+        "ELVELOZMUR"
+    ],
     "version": "1.0.0-alpha",
-    "license": "MIT",
+    "license": "Public",
     "releasenote": "Initial Release",
     "classPath": "sdl/",
-    "tags": ["cross", "sdl", "cpp"],
-    "description": "This library focuses on porting SDL3 to various haxe targets.",
+    "tags": ["sdl", "cross", "cpp"],
+    "description": "C++ bindings for SDL3",
     "dependencies": {
         "haxelib": ""
     }

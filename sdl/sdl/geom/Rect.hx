@@ -1,4 +1,4 @@
-package geom;
+package sdl.geom;
 
 /**
  * A rectangle, with the origin at the upper left (using integers).

@@ -1,10 +1,5 @@
-package;
+package sdl;
 
-import geom.Point.SDL_Point;
-import cpp.ConstStar;
-import Surface.SDL_Surface;
-import Color.PixelFormat;
-import geom.Rect.SDL_Rect;
 import cpp.Float32;
 import cpp.UInt32;
 import cpp.UInt64;
@@ -13,6 +8,12 @@ import cpp.NativeString;
 import cpp.RawPointer;
 import cpp.UInt8;
 import cpp.RawConstPointer;
+import cpp.ConstStar;
+
+import sdl.Surface;
+import sdl.Color;
+import sdl.geom.Point.SDL_Point;
+import sdl.geom.Rect.SDL_Rect;
 
 // it causes fails at compilation
 

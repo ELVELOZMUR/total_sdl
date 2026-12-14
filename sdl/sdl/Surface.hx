@@ -1,13 +1,10 @@
-package;
+package sdl;
 
-import Blit.SDL_BlitMap;
-import Color.SDL_Palette;
-import Color.ColorSpace;
-import Color.SDL_PixelFormatDetails;
+import sdl.Blit.SDL_BlitMap;
+import sdl.Color;
+import sdl.geom.Rect.SDL_Rect;
 import cpp.UInt32;
-import geom.Rect.SDL_Rect;
 import cpp.ConstStar;
-import Color.PixelFormat;
 import cpp.RawPointer;
 
 extern class Surface {

@@ -1,4 +1,4 @@
-package macro;
+package sdl.macro;
 
 #if macro
 import haxe.macro.Expr;

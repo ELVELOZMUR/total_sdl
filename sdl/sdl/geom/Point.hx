@@ -1,4 +1,4 @@
-package geom;
+package sdl.geom;
 
 /**
  * The structure that defines a point (using integers).
