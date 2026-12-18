@@ -9,20 +9,19 @@ import cpp.RawPointer;
 import cpp.UInt8;
 import cpp.RawConstPointer;
 import cpp.ConstStar;
-
 import sdl.Surface;
 import sdl.Color;
 import sdl.geom.Point.SDL_Point;
 import sdl.geom.Rect.SDL_Rect;
+import sdl.Video;
 
 // it causes fails at compilation
-
 @:unreflective
 class Window {
 	/**
 	 * An opaque handle to a window. Don't mess with it and only use the functions
 	 */
-	var handle(default, null):Window_handle;
+	var handle(default, null):SDL_Window;
 
 	var x(default, set):Int;
 
@@ -192,226 +191,226 @@ class Window {
 @:include("video/SDL_sysvideo.h")
 extern class WindowImpl {
 	@:native("SDL_CreateWindow")
-	public static extern function crtWin(title:RawConstPointer<Char>, width:Int, height:Int, flags:SDL_WindowFlags):RawPointer<Window_handle>;
+	public static extern function crtWin(title:RawConstPointer<Char>, width:Int, height:Int, flags:SDL_WindowFlags):RawPointer<SDL_Window>;
 
 	@:native("SDL_GetWindowParent")
-	public static extern function getWindowParent(window:RawPointer<Window_handle>):RawPointer<Window_handle>;
+	public static extern function getWindowParent(window:RawPointer<SDL_Window>):RawPointer<SDL_Window>;
 
 	@:native("SDL_GetWindowProperties")
-	public static extern function getWindowProperties(window:RawPointer<Window_handle>):UInt32;
+	public static extern function getWindowProperties(window:RawPointer<SDL_Window>):UInt32;
 
 	@:native("SDL_GetWindowFlags")
-	public static extern function getWindowFlags(window:RawPointer<Window_handle>):SDL_WindowFlags;
+	public static extern function getWindowFlags(window:RawPointer<SDL_Window>):SDL_WindowFlags;
 
 	@:native("SDL_SetWindowTitle")
-	public static extern function setWindowTitle(window:RawPointer<Window_handle>, title:RawConstPointer<Char>):Bool;
+	public static extern function setWindowTitle(window:RawPointer<SDL_Window>, title:RawConstPointer<Char>):Bool;
 
 	@:native("SDL_GetWindowTitle")
-	public static extern function getWindowTitle(window:RawPointer<Window_handle>):RawConstPointer<Char>;
+	public static extern function getWindowTitle(window:RawPointer<SDL_Window>):RawConstPointer<Char>;
 
 	@:native("SDL_SetWindowIcon")
-	public static extern function setWindowIcon(window:RawPointer<Window_handle>, icon:RawPointer<SDL_Surface>):Bool;
+	public static extern function setWindowIcon(window:RawPointer<SDL_Window>, icon:RawPointer<SDL_Surface>):Bool;
 
 	@:native("SDL_SetWindowPosition")
-	public static extern function setPos(window:RawPointer<Window_handle>, x:Int, y:Int):Bool;
+	public static extern function setPos(window:RawPointer<SDL_Window>, x:Int, y:Int):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowPosition")
-	public static extern function getPos(window:RawPointer<Window_handle>, x:RawPointer<Int>, y:RawPointer<Int>):Bool;
+	public static extern function getPos(window:RawPointer<SDL_Window>, x:RawPointer<Int>, y:RawPointer<Int>):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowID")
-	public static extern function getId(window:RawPointer<Window_handle>):UInt32;
+	public static extern function getId(window:RawPointer<SDL_Window>):UInt32;
 
 	// mapped but not used
 	@:native("SDL_GetWindowFromID")
-	public static extern function getWindowFromId(id:UInt32):RawPointer<Window_handle>;
+	public static extern function getWindowFromId(id:UInt32):RawPointer<SDL_Window>;
 
 	@:native("SDL_SetWindowAlwaysOnTop")
-	public static extern function setTop(window:RawPointer<Window_handle>, onTop:Bool):Bool;
+	public static extern function setTop(window:RawPointer<SDL_Window>, onTop:Bool):Bool;
 
 	@:native("SDL_SetWindowBordered")
-	public static extern function setBorderless(window:RawPointer<Window_handle>, borderless:Bool):Bool;
+	public static extern function setBorderless(window:RawPointer<SDL_Window>, borderless:Bool):Bool;
 
 	@:native("SDL_SetWindowFullscreen")
-	public static extern function setFull(window:RawPointer<Window_handle>, full:Bool):Bool;
+	public static extern function setFull(window:RawPointer<SDL_Window>, full:Bool):Bool;
 
 	@:native("SDL_SetWindowResizable")
-	public static extern function setResize(window:RawPointer<Window_handle>, resizable:Bool):Bool;
+	public static extern function setResize(window:RawPointer<SDL_Window>, resizable:Bool):Bool;
 
 	@:native("SDL_SetWindowSize")
-	public static extern function setSize(window:RawPointer<Window_handle>, width:Int, height:Int):Bool;
+	public static extern function setSize(window:RawPointer<SDL_Window>, width:Int, height:Int):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowSize")
-	public static extern function getSize(window:RawPointer<Window_handle>, width:RawPointer<Int>, height:RawPointer<Int>):Bool;
+	public static extern function getSize(window:RawPointer<SDL_Window>, width:RawPointer<Int>, height:RawPointer<Int>):Bool;
 
 	// mapped but not used
 	@:native("SDL_SetWindowAspectRatio")
-	public static extern function setAspectRatio(window:RawPointer<Window_handle>, minAspect:Float32, maxAspect:Float32):Bool;
+	public static extern function setAspectRatio(window:RawPointer<SDL_Window>, minAspect:Float32, maxAspect:Float32):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowAspectRatio")
-	public static extern function getAspectRatio(window:RawPointer<Window_handle>, minAspect:RawPointer<Float32>, maxAspect:RawPointer<Float32>):Bool;
+	public static extern function getAspectRatio(window:RawPointer<SDL_Window>, minAspect:RawPointer<Float32>, maxAspect:RawPointer<Float32>):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowBordersSize")
-	public static extern function getBorderSize(window:RawPointer<Window_handle>, top:RawPointer<Int>, left:RawPointer<Int>, bottom:RawPointer<Int>,
+	public static extern function getBorderSize(window:RawPointer<SDL_Window>, top:RawPointer<Int>, left:RawPointer<Int>, bottom:RawPointer<Int>,
 		right:RawPointer<Int>):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowSizeInPixels")
-	public static extern function getSizePixels(window:RawPointer<Window_handle>, width:RawPointer<Int>, height:RawPointer<Int>):Bool;
+	public static extern function getSizePixels(window:RawPointer<SDL_Window>, width:RawPointer<Int>, height:RawPointer<Int>):Bool;
 
 	@:native("SDL_SetWindowMinimumSize")
-	public static extern function setMinSize(window:RawPointer<Window_handle>, width:Int, height:Int):Bool;
+	public static extern function setMinSize(window:RawPointer<SDL_Window>, width:Int, height:Int):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowMinimumSize")
-	public static extern function getMinSize(window:RawPointer<Window_handle>, minWidth:RawPointer<Int>, minHeight:RawPointer<Int>):Bool;
+	public static extern function getMinSize(window:RawPointer<SDL_Window>, minWidth:RawPointer<Int>, minHeight:RawPointer<Int>):Bool;
 
 	@:native("SDL_SetWindowMaximumSize")
-	public static extern function setMaxSize(window:RawPointer<Window_handle>, width:Int, height:Int):Bool;
+	public static extern function setMaxSize(window:RawPointer<SDL_Window>, width:Int, height:Int):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowMaximumSize")
-	public static extern function getMaxSize(window:RawPointer<Window_handle>, minWidth:RawPointer<Int>, minHeight:RawPointer<Int>):Bool;
+	public static extern function getMaxSize(window:RawPointer<SDL_Window>, minWidth:RawPointer<Int>, minHeight:RawPointer<Int>):Bool;
 
 	@:native("SDL_ShowWindow")
-	public static extern function show(window:RawPointer<Window_handle>):Bool;
+	public static extern function show(window:RawPointer<SDL_Window>):Bool;
 
 	@:native("SDL_HideWindow")
-	public static extern function hide(window:RawPointer<Window_handle>):Bool;
+	public static extern function hide(window:RawPointer<SDL_Window>):Bool;
 
 	@:native("SDL_RaiseWindow")
-	public static extern function raise(window:RawPointer<Window_handle>):Bool;
+	public static extern function raise(window:RawPointer<SDL_Window>):Bool;
 
 	@:native("SDL_MaximizeWindow")
-	public static extern function maximize(window:RawPointer<Window_handle>):Bool;
+	public static extern function maximize(window:RawPointer<SDL_Window>):Bool;
 
 	@:native("SDL_MinimizeWindow")
-	public static extern function minimize(window:RawPointer<Window_handle>):Bool;
+	public static extern function minimize(window:RawPointer<SDL_Window>):Bool;
 
 	@:native("SDL_RestoreWindow")
-	public static extern function restore(window:RawPointer<Window_handle>):Bool;
+	public static extern function restore(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_SyncWindow")
-	public static extern function sync(window:RawPointer<Window_handle>):Bool;
+	public static extern function sync(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_SetWindowOpacity")
-	public static extern function setWindowOpacity(window:RawPointer<Window_handle>, opacity:Float32):Bool;
+	public static extern function setWindowOpacity(window:RawPointer<SDL_Window>, opacity:Float32):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowOpacity")
-	public static extern function getWindowOpacity(window:RawPointer<Window_handle>):Float32;
+	public static extern function getWindowOpacity(window:RawPointer<SDL_Window>):Float32;
 
 	// mapped but not used
 	@:native("SDL_SetWindowParent")
-	public static extern function setWindowParent(window:RawPointer<Window_handle>, parent:RawPointer<Window_handle>):Bool;
+	public static extern function setWindowParent(window:RawPointer<SDL_Window>, parent:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_SetWindowModal")
-	public static extern function setWindowModal(window:RawPointer<Window_handle>, modal:Bool):Bool;
+	public static extern function setWindowModal(window:RawPointer<SDL_Window>, modal:Bool):Bool;
 
 	// mapped but not used
 	@:native("SDL_SetWindowKeyboardGrab")
-	public static extern function setWindowKeyboardGrab(window:RawPointer<Window_handle>, grabbed:Bool):Bool;
+	public static extern function setWindowKeyboardGrab(window:RawPointer<SDL_Window>, grabbed:Bool):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowKeyboardGrab")
-	public static extern function getWindowKeyboardGrab(window:RawPointer<Window_handle>):Bool;
+	public static extern function getWindowKeyboardGrab(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_SetWindowMouseGrab")
-	public static extern function setWindowMouseGrab(window:RawPointer<Window_handle>, grabbed:Bool):Bool;
+	public static extern function setWindowMouseGrab(window:RawPointer<SDL_Window>, grabbed:Bool):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowMouseGrab")
-	public static extern function getWindowMouseGrab(window:RawPointer<Window_handle>):Bool;
+	public static extern function getWindowMouseGrab(window:RawPointer<SDL_Window>):Bool;
 
 	#if emscripten
 	// mapped but not used
 	@:native("SDL_SetWindowFillDocument")
-	public static extern function setWindowFillDocument(window:RawPointer<Window_handle>, fill:Bool):Bool;
+	public static extern function setWindowFillDocument(window:RawPointer<SDL_Window>, fill:Bool):Bool;
 	#end
 
 	// mapped but not used
 	@:native("SDL_SetWindowRelativeMouseMode")
-	public static extern function setWindowRelativeMouseMode(window:RawPointer<Window_handle>, enabled:Bool):Bool;
+	public static extern function setWindowRelativeMouseMode(window:RawPointer<SDL_Window>, enabled:Bool):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowRelativeMouseMode")
-	public static extern function getWindowRelativeMouseMode(window:RawPointer<Window_handle>):Bool;
+	public static extern function getWindowRelativeMouseMode(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_FlashWindow")
-	public static extern function flashWindow(window:RawPointer<Window_handle>, operation:FlashOperation):Bool;
+	public static extern function flashWindow(window:RawPointer<SDL_Window>, operation:FlashOperation):Bool;
 
 	// mapped but not used
 	@:native("SDL_SetWindowProgressState")
-	public static extern function setWindowProgressState(window:RawPointer<Window_handle>, state:SDL_ProgressState):Bool;
+	public static extern function setWindowProgressState(window:RawPointer<SDL_Window>, state:SDL_ProgressState):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowProgressState")
-	public static extern function getWindowProgressState(window:RawPointer<Window_handle>):SDL_ProgressState;
+	public static extern function getWindowProgressState(window:RawPointer<SDL_Window>):SDL_ProgressState;
 
 	// mapped but not used
 	@:native("SDL_SetWindowProgressValue")
-	public static extern function setWindowProgressValue(window:RawPointer<Window_handle>, value:Float32):Bool;
+	public static extern function setWindowProgressValue(window:RawPointer<SDL_Window>, value:Float32):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowProgressValue")
-	public static extern function getWindowProgressValue(window:RawPointer<Window_handle>):Float32;
+	public static extern function getWindowProgressValue(window:RawPointer<SDL_Window>):Float32;
 
 	// mapped but not used
 	@:native("SDL_GetWindowSafeArea")
-	public static extern function getWindowSafeArea(window:RawPointer<Window_handle>, rect:RawPointer<SDL_Rect>):Bool;
+	public static extern function getWindowSafeArea(window:RawPointer<SDL_Window>, rect:RawPointer<SDL_Rect>):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowMouseRect")
-	public static extern function getWindowMouseRect(window:RawPointer<Window_handle>):RawPointer<SDL_Rect>;
+	public static extern function getWindowMouseRect(window:RawPointer<SDL_Window>):RawPointer<SDL_Rect>;
 
 	// mapped but not used
 	@:native("SDL_SetWindowMouseRect")
-	public static extern function setWindowMouseRect(window:RawPointer<Window_handle>, rect:RawConstPointer<SDL_Rect>):Bool;
+	public static extern function setWindowMouseRect(window:RawPointer<SDL_Window>, rect:RawConstPointer<SDL_Rect>):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetGrabbedWindow")
-	public static extern function getGrabbedWindow():RawPointer<Window_handle>;
+	public static extern function getGrabbedWindow():RawPointer<SDL_Window>;
 
 	// mapped but not used
 	@:native("SDL_SetWindowFocusable")
-	public static extern function setWindowFocusable(window:RawPointer<Window_handle>, focusable:Bool):Bool;
+	public static extern function setWindowFocusable(window:RawPointer<SDL_Window>, focusable:Bool):Bool;
 
 	// mapped but not used
 	@:native("SDL_DestroyWindowSurface")
-	public static extern function destroyWindowSurface(window:RawPointer<Window_handle>):Bool;
+	public static extern function destroyWindowSurface(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_WindowHasSurface")
-	public static extern function windowHasSurface(window:RawPointer<Window_handle>):Bool;
+	public static extern function windowHasSurface(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowSurface")
-	public static extern function getWindowSurface(window:RawPointer<Window_handle>):RawPointer<SDL_Surface>;
+	public static extern function getWindowSurface(window:RawPointer<SDL_Window>):RawPointer<SDL_Surface>;
 
 	// mapped but not used
 	@:native("SDL_SetWindowSurfaceVSync")
-	public static extern function setWindowSurfaceVSync(window:RawPointer<Window_handle>, vsync:Int):Bool;
+	public static extern function setWindowSurfaceVSync(window:RawPointer<SDL_Window>, vsync:Int):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetWindowSurfaceVSync")
-	public static extern function getWindowSurfaceVSync(window:RawPointer<Window_handle>, vsync:RawPointer<Int>):Bool;
+	public static extern function getWindowSurfaceVSync(window:RawPointer<SDL_Window>, vsync:RawPointer<Int>):Bool;
 
 	// mapped but not used
 	@:native("SDL_UpdateWindowSurface")
-	public static extern function updateWindowSurface(window:RawPointer<Window_handle>):Bool;
+	public static extern function updateWindowSurface(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_UpdateWindowSurfaceRects")
-	public static extern function updateWindowSurfaceRects(window:RawPointer<Window_handle>, rects:RawConstPointer<SDL_Rect>, numrects:Int):Bool;
+	public static extern function updateWindowSurfaceRects(window:RawPointer<SDL_Window>, rects:RawConstPointer<SDL_Rect>, numrects:Int):Bool;
 
 	// mapped but not used
 	@:native("SDL_ScreenSaverEnabled")
@@ -427,39 +426,39 @@ extern class WindowImpl {
 
 	// mapped but not used
 	@:native("SDL_DestroyWindow")
-	public static extern function destroyWindow(window:RawPointer<Window_handle>):Void;
+	public static extern function destroyWindow(window:RawPointer<SDL_Window>):Void;
 
 	// mapped but not used
 	@:native("SDL_RemoveWindowRenderer")
-	public static extern function removeWindowRenderer(window:RawPointer<Window_handle>, renderer:RawPointer<SDL_Renderer>):Void;
+	public static extern function removeWindowRenderer(window:RawPointer<SDL_Window>, renderer:RawPointer<SDL_Renderer>):Void;
 
 	// mapped but not used
 	@:native("SDL_AddWindowRenderer")
-	public static extern function addWindowRenderer(window:RawPointer<Window_handle>, renderer:RawPointer<SDL_Renderer>):Bool;
+	public static extern function addWindowRenderer(window:RawPointer<SDL_Window>, renderer:RawPointer<SDL_Renderer>):Bool;
 
 	// mapped but not used
 	@:native("SDL_GetToplevelForKeyboardFocus")
-	public static extern function getToplevelForKeyboardFocus():RawPointer<Window_handle>;
+	public static extern function getToplevelForKeyboardFocus():RawPointer<SDL_Window>;
 
 	// mapped but not used
 	@:native("SDL_ShouldMinimizeOnFocusLoss")
-	public static extern function shouldMinimizeOnFocusLoss(window:RawPointer<Window_handle>):Bool;
+	public static extern function shouldMinimizeOnFocusLoss(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_UpdateWindowGrab")
-	public static extern function updateWindowGrab(window:RawPointer<Window_handle>):Void;
+	public static extern function updateWindowGrab(window:RawPointer<SDL_Window>):Void;
 
 	// mapped but not used
 	@:native("SDL_ShouldFocusPopup")
-	public static extern function shouldFocusPopup(window:RawPointer<Window_handle>):Bool;
+	public static extern function shouldFocusPopup(window:RawPointer<SDL_Window>):Bool;
 
 	// mapped but not used
 	@:native("SDL_ShouldRelinquishPopupFocus")
-	public static extern function shouldRelinquishPopupFocus(window:RawPointer<Window_handle>, new_focus:RawPointer<RawPointer<Window_handle>>):Bool;
+	public static extern function shouldRelinquishPopupFocus(window:RawPointer<SDL_Window>, new_focus:RawPointer<RawPointer<SDL_Window>>):Bool;
 
 	// mapped but not used
 	@:native("SDL_CreateWindowFramebuffer")
-	public static extern function createWindowFrameBuffer(window:RawPointer<Window_handle>):RawPointer<SDL_Surface>;
+	public static extern function createWindowFrameBuffer(window:RawPointer<SDL_Window>):RawPointer<SDL_Surface>;
 
 	// mapped but not used
 	@:native("SDL_HasWindows")
@@ -467,15 +466,16 @@ extern class WindowImpl {
 
 	// mapped but not used
 	@:native("SDL_ReconfigureWindow")
-	public static extern function reconfigureWindow(window:RawPointer<Window_handle>, flags:SDL_WindowFlags):Bool;
+	public static extern function reconfigureWindow(window:RawPointer<SDL_Window>, flags:SDL_WindowFlags):Bool;
 
 	// mapped but not used
 	@:native("SDL_RecreateWindow")
-	public static extern function recreateWindow(window:RawPointer<Window_handle>, flags:SDL_WindowFlags):Bool;
+	public static extern function recreateWindow(window:RawPointer<SDL_Window>, flags:SDL_WindowFlags):Bool;
 
 	// mapped but not used
 	@:native("SDL_CreatePopupWindow")
-	public static extern function createPopUpWindow(parent:RawPointer<Window_handle>, offsetX:Int, offsetY:Int, width:Int, height:Int, flags:SDL_WindowFlags):RawPointer<Window_handle>;
+	public static extern function createPopUpWindow(parent:RawPointer<SDL_Window>, offsetX:Int, offsetY:Int, width:Int, height:Int,
+		flags:SDL_WindowFlags):RawPointer<SDL_Window>;
 
 	@:native("SDL_ToggleDragAndDropSupport")
 	public static extern function toggleDragAndDrop():Void;
@@ -487,13 +487,15 @@ extern class WindowImpl {
 	public static extern function quitVideo():Void;
 
 	@:native("ApplyWindowFlags")
-	public static extern function applyFlags(window:RawPointer<Window_handle>, flags:SDL_WindowFlags):Void;
+	public static extern function applyFlags(window:RawPointer<SDL_Window>, flags:SDL_WindowFlags):Void;
 
 	@:native("SDL_GetWindows")
-	public static extern function getWindows(count:RawPointer<Int>):RawPointer<RawPointer<Window_handle>>;
-
-	//unmapped
-	//SDL_GetWindowFlagProperties
+	public static extern function getWindows(count:RawPointer<Int>):RawPointer<RawPointer<SDL_Window>>;
+	
+	@:native("SDL_GL_GetCurrentWindow")
+	public static extern function SDL_GL_GetCurrentWindow():RawPointer<SDL_Window>;
+	// unmapped
+	// SDL_GetWindowFlagProperties
 }
 
 typedef SDL_Renderer = cpp.Void;
@@ -501,7 +503,7 @@ typedef SDL_Renderer = cpp.Void;
 @:structAccess
 @:include("video/SDL_sysvideo.h")
 @:native("SDL_Window")
-extern class Window_handle {
+extern class SDL_Window {
 	var id:UInt32;
 	var title:RawPointer<Char>;
 	var icon:RawPointer<SDL_Surface>;
@@ -581,13 +583,13 @@ extern class Window_handle {
 	var renderers:RawPointer<RawPointer<SDL_Renderer>>;
 	var internal:RawPointer<SDL_WindowData>;
 	// If a toplevel window holds the current keyboard focus for grabbing popups.
-	var keyboard_focus:RawPointer<Window_handle>;
-	var prev:RawPointer<Window_handle>;
-	var next:RawPointer<Window_handle>;
-	var parent:RawPointer<Window_handle>;
-	var first_child:RawPointer<Window_handle>;
-	var prev_sibling:RawPointer<Window_handle>;
-	var next_sibling:RawPointer<Window_handle>;
+	var keyboard_focus:RawPointer<SDL_Window>;
+	var prev:RawPointer<SDL_Window>;
+	var next:RawPointer<SDL_Window>;
+	var parent:RawPointer<SDL_Window>;
+	var first_child:RawPointer<SDL_Window>;
+	var prev_sibling:RawPointer<SDL_Window>;
+	var next_sibling:RawPointer<SDL_Window>;
 }
 
 @:structAccess
@@ -746,9 +748,7 @@ enum abstract SDL_ProgressState(Int) from Int to Int {
 }
 
 typedef SDL_HitTestResult = Int;
-typedef SDL_HitTest = cpp.Callable<RawPointer<Window_handle>->ConstStar<SDL_Point>->RawPointer<cpp.Void>->SDL_HitTestResult>;
-typedef EGLNativeWindowType = RawPointer<cpp.Void>;
-typedef EGLSurface = RawPointer<cpp.Void>;
+typedef SDL_HitTest = cpp.Callable<RawPointer<SDL_Window>->ConstStar<SDL_Point>->RawPointer<cpp.Void>->SDL_HitTestResult>;
 
 @:structAccess
 @:native("SDL_WindowData")

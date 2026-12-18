@@ -1,3 +1,4 @@
 --class-path sdl
 --library hxcpp
+--library total_vulkan
 --macro sdl.macro.Init.fixStart()
